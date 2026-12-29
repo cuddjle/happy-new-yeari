@@ -6,21 +6,22 @@
   <title>A Little Letter For You</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-env: linear-gradient(180deg, #fcf5f0 0%, #f7e6e1 55%, #f4dbd6 100%);
-      --bg-scrap: #fbf5e6;
-      --bg-letter: #f7cbc9;
-      --pink-env: #f3b5bc;
-      --pink-env-dark: #e69fa8;
+      --bg-env: linear-gradient(180deg, #fcf5f1 0%, #f8e5e0 55%, #f4d6d2 100%);
+      --bg-scrap: #faf4e2;
+      --bg-letter: #f7c7c5;
+      --pink-main: #f3b4bc;
+      --pink-flap: #f5bcc2;
+      --pink-edge: #e29ca5;
       --cream-card: #fcf8e3;
-      --cream-paper: #faf6e6;
-      --brown-dark: #573324;
-      --brown-mid: #7d5442;
-      --brown-soft: #9e7968;
-      --pink-box: #f7c7cd;
-      --pink-border: #e7a4ab;
+      --cream-polaroid: #faf6e6;
+      --brown-seal: #573322;
+      --brown-btn: #583424;
+      --brown-text: #7b5241;
+      --brown-muted: #9b7766;
+      --line-brown: #b68470;
     }
 
     * {
@@ -32,17 +33,17 @@
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg-env);
-      color: var(--brown-mid);
+      color: var(--brown-text);
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background 0.7s ease;
+      transition: background 0.65s ease;
     }
 
-    body.mode-scrapbook {
+    body.state-scrapbook {
       background: var(--bg-scrap);
     }
 
-    body.mode-letter {
+    body.state-letter {
       background: var(--bg-letter);
     }
 
@@ -50,8 +51,8 @@
       display: none !important;
     }
 
-    /* Dekorasi Sparkle / Confetti Melayang */
-    .fx-layer {
+    /* Layer dekorasi sparkle & confetti */
+    .decor-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -59,34 +60,32 @@
       z-index: 0;
     }
 
-    .sparkle {
+    .sparkle-item {
       position: absolute;
-      color: rgba(214, 155, 145, 0.45);
-      user-select: none;
-      animation: twinkle 3.2s ease-in-out infinite;
+      color: rgba(218, 152, 145, 0.45);
+      animation: pulseSparkle 3s ease-in-out infinite;
     }
 
-    @keyframes twinkle {
+    @keyframes pulseSparkle {
       0%, 100% { opacity: 0.25; transform: scale(0.9); }
-      50% { opacity: 0.85; transform: scale(1.12); }
+      50% { opacity: 0.85; transform: scale(1.15); }
     }
 
-    .confetti-piece {
+    .confetti-dot {
       position: absolute;
-      top: -20px;
+      top: -16px;
       border-radius: 50%;
-      opacity: 0.75;
-      animation: fallDown linear infinite;
+      animation: dropConfetti linear infinite;
     }
 
-    @keyframes fallDown {
-      0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.8; }
-      100% { transform: translateY(105vh) rotate(240deg); opacity: 0; }
+    @keyframes dropConfetti {
+      0% { transform: translateY(-16px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      100% { transform: translateY(105vh) rotate(220deg); opacity: 0; }
     }
 
-    /* === HALAMAN 1: AMPLOP === */
-    .page-envelope {
+    /* === SCREEN 1: AMPLOP === */
+    .screen-envelope {
       position: relative;
       z-index: 1;
       min-height: 100vh;
@@ -94,22 +93,22 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 32px 20px;
+      padding: 36px 20px;
     }
 
-    .top-kicker {
-      font-size: 0.78rem;
+    .env-top-label {
+      font-size: 0.76rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--brown-soft);
+      color: var(--brown-muted);
       margin-bottom: 26px;
       text-align: center;
     }
 
-    .env-box {
+    .envelope-stage {
       position: relative;
-      width: min(350px, 88vw);
-      height: 225px;
+      width: min(344px, 88vw);
+      height: 222px;
       cursor: pointer;
       perspective: 1100px;
       -webkit-tap-highlight-color: transparent;
@@ -118,63 +117,63 @@
     .env-back {
       position: absolute;
       inset: 0;
-      background: #e9a7b0;
-      border-radius: 6px;
-      box-shadow: 0 18px 36px rgba(125, 84, 66, 0.14);
+      background: #e9a6b0;
+      border-radius: 5px;
+      box-shadow: 0 16px 34px rgba(123, 82, 65, 0.14);
     }
 
-    /* Motif titik di bagian dalam amplop */
-    .env-liner {
+    /* Motif polkadot di dalam amplop */
+    .env-inside-pattern {
       position: absolute;
       top: 10px;
       left: 12px;
       right: 12px;
-      height: 110px;
-      background-color: #fdf9e8;
+      height: 112px;
+      background-color: #fdf8e4;
       background-image:
-        radial-gradient(#f5c6cb 2.2px, transparent 2.3px),
-        radial-gradient(#f7dfb8 2.2px, transparent 2.3px);
-      background-size: 18px 18px;
-      background-position: 0 0, 9px 9px;
+        radial-gradient(#f5c4ca 2.2px, transparent 2.3px),
+        radial-gradient(#f7deb4 2.2px, transparent 2.3px);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
       border-radius: 4px;
       z-index: 1;
     }
 
-    /* Kartu Happy New Year 2027 di dalam amplop */
-    .env-card {
+    /* Kartu Happy New Year 2027 */
+    .env-greeting-card {
       position: absolute;
       left: 18px;
       right: 18px;
       bottom: 12px;
-      height: 182px;
+      height: 180px;
       background: var(--cream-card);
       border: 1px solid #ead8b8;
-      border-radius: 6px;
+      border-radius: 5px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 18px rgba(87, 51, 36, 0.08);
+      box-shadow: 0 6px 16px rgba(87, 51, 34, 0.08);
       z-index: 2;
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .env-card-text {
+    .env-greeting-card span {
       font-family: 'Alex Brush', cursive;
-      font-size: 2.2rem;
-      color: var(--brown-dark);
-      transform: translateY(-18px);
+      font-size: 2.15rem;
+      color: var(--brown-seal);
+      transform: translateY(-22px);
     }
 
     /* Sisi kiri & kanan amplop */
-    .env-sides {
+    .env-side-flaps {
       position: absolute;
       inset: 0;
       z-index: 3;
       pointer-events: none;
     }
 
-    .env-sides::before,
-    .env-sides::after {
+    .env-side-flaps::before,
+    .env-side-flaps::after {
       content: '';
       position: absolute;
       bottom: 0;
@@ -183,167 +182,167 @@
       border-style: solid;
     }
 
-    .env-sides::before {
+    .env-side-flaps::before {
       left: 0;
-      border-width: 112px 0 113px 175px;
-      border-color: transparent transparent transparent var(--pink-env);
-      border-bottom-left-radius: 6px;
+      border-width: 111px 0 111px 172px;
+      border-color: transparent transparent transparent var(--pink-main);
+      border-bottom-left-radius: 5px;
     }
 
-    .env-sides::after {
+    .env-side-flaps::after {
       right: 0;
-      border-width: 112px 175px 113px 0;
-      border-color: transparent #f0aeb6 transparent transparent;
-      border-bottom-right-radius: 6px;
+      border-width: 111px 172px 111px 0;
+      border-color: transparent #efacb5 transparent transparent;
+      border-bottom-right-radius: 5px;
     }
 
     /* Bagian bawah amplop */
-    .env-bottom {
+    .env-bottom-flap {
       position: absolute;
       bottom: 0;
       left: 0;
       width: 0;
       height: 0;
       border-style: solid;
-      border-width: 0 175px 124px 175px;
-      border-color: transparent transparent #f5bec4 transparent;
+      border-width: 0 172px 122px 172px;
+      border-color: transparent transparent var(--pink-flap) transparent;
       z-index: 4;
-      border-bottom-left-radius: 6px;
-      border-bottom-right-radius: 6px;
+      border-bottom-left-radius: 5px;
+      border-bottom-right-radius: 5px;
       pointer-events: none;
     }
 
     /* Tutup atas amplop */
-    .env-flap {
+    .env-top-flap {
       position: absolute;
       top: 0;
       left: 0;
       width: 0;
       height: 0;
       border-style: solid;
-      border-width: 122px 175px 0 175px;
-      border-color: #f6bec4 transparent transparent transparent;
+      border-width: 120px 172px 0 172px;
+      border-color: var(--pink-flap) transparent transparent transparent;
       transform-origin: top center;
       transition: transform 0.65s ease;
       z-index: 5;
-      filter: drop-shadow(0 2px 3px rgba(87, 51, 36, 0.08));
+      filter: drop-shadow(0 2px 3px rgba(87, 51, 34, 0.08));
     }
 
-    /* Segel Hati Terbelah Kiri & Kanan */
-    .heart-seal {
+    /* Segel hati cokelat terbelah dua */
+    .split-heart-seal {
       position: absolute;
-      top: 95px;
+      top: 94px;
       left: 50%;
       transform: translateX(-50%);
       width: 58px;
       height: 52px;
       z-index: 6;
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
     }
 
-    .seal-half {
+    .heart-part {
       width: 28px;
       height: 46px;
-      background-color: var(--brown-dark);
-      background-image: radial-gradient(rgba(255, 240, 230, 0.25) 1px, transparent 1px);
+      background-color: var(--brown-seal);
+      background-image: radial-gradient(rgba(255, 244, 232, 0.24) 1px, transparent 1px);
       background-size: 5px 5px;
-      transition: transform 0.55s ease, opacity 0.45s ease;
-      box-shadow: 0 4px 10px rgba(87, 51, 36, 0.25);
+      box-shadow: 0 4px 10px rgba(87, 51, 34, 0.24);
+      transition: transform 0.52s ease, opacity 0.42s ease;
     }
 
-    .seal-left {
+    .heart-part.left {
       border-radius: 26px 0 0 26px;
       transform: rotate(-28deg) translateX(2px);
     }
 
-    .seal-right {
+    .heart-part.right {
       border-radius: 0 26px 26px 0;
       transform: rotate(28deg) translateX(-2px);
     }
 
-    .env-box.splitting .seal-left {
+    .envelope-stage.is-splitting .heart-part.left {
       transform: rotate(-28deg) translateX(-24px);
       opacity: 0;
     }
 
-    .env-box.splitting .seal-right {
+    .envelope-stage.is-splitting .heart-part.right {
       transform: rotate(28deg) translateX(24px);
       opacity: 0;
     }
 
-    .env-box.opening .env-flap {
+    .envelope-stage.is-opening .env-top-flap {
       transform: rotateX(180deg);
       z-index: 1;
     }
 
-    .env-box.opening .env-card {
+    .envelope-stage.is-opening .env-greeting-card {
       transform: translateY(-92px);
     }
 
-    .env-hint {
+    .env-caption {
       margin-top: 26px;
-      font-size: 0.85rem;
-      color: var(--brown-soft);
+      font-size: 0.84rem;
+      color: var(--brown-muted);
       text-align: center;
     }
 
-    /* === HALAMAN 2: SCRAPBOOK === */
-    .page-scrapbook {
+    /* === SCREEN 2: OUR LITTLE MEMORIES === */
+    .screen-scrapbook {
       position: relative;
       z-index: 1;
-      max-width: 460px;
+      max-width: 440px;
       margin: 0 auto;
-      padding: 44px 20px 80px;
+      padding: 44px 20px 84px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .scrap-header {
+    .scrapbook-title-wrap {
       text-align: center;
       margin-bottom: 34px;
     }
 
-    .scrap-header h1 {
+    .scrapbook-title-wrap h1 {
       font-family: 'Alex Brush', cursive;
-      font-size: 3.1rem;
+      font-size: 3.15rem;
       font-weight: 400;
-      color: #8c5a3c;
+      color: #8b593c;
       line-height: 1.05;
     }
 
-    .scrap-header p {
-      font-size: 0.84rem;
+    .scrapbook-title-wrap p {
+      font-size: 0.82rem;
       letter-spacing: 0.08em;
-      color: var(--brown-soft);
+      color: var(--brown-muted);
       margin-top: 4px;
     }
 
-    .timeline-list {
+    .scrapbook-stack {
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .memory-node {
+    .memory-item-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       width: 100%;
     }
 
-    .connector-line {
+    .link-wire {
       width: 1.5px;
       height: 36px;
-      background: #b88b76;
+      background: var(--line-brown);
       position: relative;
     }
 
-    .connector-line::before,
-    .connector-line::after {
+    .link-wire::before,
+    .link-wire::after {
       content: '';
       position: absolute;
       left: 50%;
@@ -351,101 +350,97 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #c89b86;
+      background: #c79884;
     }
 
-    .connector-line::before { top: -2px; }
-    .connector-line::after { bottom: -2px; }
+    .link-wire::before { top: -2px; }
+    .link-wire::after { bottom: -2px; }
 
-    .polaroid-card {
-      width: min(295px, 84vw);
-      background: var(--cream-paper);
+    .polaroid-item {
+      width: min(296px, 84vw);
+      background: var(--cream-polaroid);
       padding: 13px 13px 18px;
-      border-radius: 6px;
-      box-shadow: 0 12px 28px rgba(87, 51, 36, 0.12);
-      border: 1px solid rgba(184, 139, 118, 0.25);
+      border-radius: 5px;
+      box-shadow: 0 12px 26px rgba(87, 51, 34, 0.12);
+      border: 1px solid rgba(182, 132, 112, 0.25);
       cursor: pointer;
       transition: transform 0.28s ease, box-shadow 0.28s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .memory-node:nth-child(odd) .polaroid-card {
-      transform: rotate(-2.5deg);
+    .memory-item-wrap:nth-child(odd) .polaroid-item {
+      transform: rotate(-2.4deg);
     }
 
-    .memory-node:nth-child(even) .polaroid-card {
-      transform: rotate(2.5deg);
+    .memory-item-wrap:nth-child(even) .polaroid-item {
+      transform: rotate(2.4deg);
     }
 
-    .polaroid-card:hover {
+    .polaroid-item:hover {
       transform: rotate(0deg) scale(1.03);
-      box-shadow: 0 18px 36px rgba(87, 51, 36, 0.18);
+      box-shadow: 0 18px 34px rgba(87, 51, 34, 0.18);
     }
 
-    .polaroid-card img {
+    .polaroid-item img {
       width: 100%;
-      aspect-ratio: 4 / 4.3;
+      aspect-ratio: 4 / 4.35;
       object-fit: cover;
-      border-radius: 3px;
+      border-radius: 2px;
       display: block;
     }
 
-    .polaroid-card.is-photobooth img {
-      aspect-ratio: 4 / 4.2;
-    }
-
-    .polaroid-title {
+    .polaroid-label {
       font-family: 'Lora', serif;
-      font-size: 1rem;
-      color: var(--brown-mid);
+      font-size: 0.98rem;
+      color: var(--brown-text);
       text-align: center;
       margin-top: 12px;
     }
 
-    /* Kotak Wrap di Akhir Galeri */
-    .wrap-box {
+    /* Kotak penutup That's a wrap for 2026! */
+    .wrap-banner {
       margin-top: 42px;
       width: 100%;
-      background: var(--pink-box);
-      border: 1.5px solid var(--pink-border);
+      background: #f7c6cc;
+      border: 1.5px solid #e6a2aa;
       border-radius: 16px;
       padding: 26px 20px;
       text-align: center;
-      box-shadow: 0 10px 24px rgba(125, 84, 66, 0.08);
+      box-shadow: 0 10px 22px rgba(123, 82, 65, 0.08);
     }
 
-    .wrap-box h2 {
+    .wrap-banner h2 {
       font-family: 'Alex Brush', cursive;
       font-size: 2.35rem;
       font-weight: 400;
-      color: var(--brown-dark);
+      color: var(--brown-seal);
       margin-bottom: 14px;
     }
 
-    .btn-brown {
+    .btn-dark-brown {
       border: none;
-      background: var(--brown-dark);
+      background: var(--brown-btn);
       color: #fff9f2;
       padding: 10px 26px;
       border-radius: 10px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       cursor: pointer;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    .btn-brown:hover {
+    .btn-dark-brown:hover {
       transform: translateY(-1px);
       opacity: 0.92;
     }
 
-    /* === MODAL FOTO === */
-    .modal-overlay {
+    /* === MODAL CERITA FOTO === */
+    .story-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(65, 42, 32, 0.55);
-      backdrop-filter: blur(4px);
+      background: rgba(65, 42, 32, 0.52);
+      backdrop-filter: blur(3px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -453,23 +448,23 @@
       z-index: 50;
     }
 
-    .modal-box {
-      background: var(--cream-paper);
+    .story-modal-card {
+      background: var(--cream-polaroid);
       max-width: 390px;
       width: 100%;
       padding: 16px 16px 24px;
       border-radius: 10px;
       position: relative;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
-      animation: zoomIn 0.22s ease;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      animation: popCard 0.22s ease;
     }
 
-    @keyframes zoomIn {
+    @keyframes popCard {
       from { transform: scale(0.93); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
 
-    .modal-x {
+    .story-close-btn {
       position: absolute;
       top: 10px;
       right: 10px;
@@ -478,7 +473,7 @@
       border-radius: 50%;
       border: none;
       background: rgba(255, 250, 240, 0.92);
-      color: var(--brown-dark);
+      color: var(--brown-seal);
       font-size: 1.2rem;
       cursor: pointer;
       display: grid;
@@ -487,7 +482,7 @@
       z-index: 2;
     }
 
-    .modal-box img {
+    .story-modal-card img {
       width: 100%;
       aspect-ratio: 4 / 4.2;
       object-fit: cover;
@@ -495,30 +490,30 @@
       display: block;
     }
 
-    .modal-heading {
+    .story-modal-title {
       font-family: 'Lora', serif;
-      font-size: 1.25rem;
-      color: var(--brown-dark);
+      font-size: 1.22rem;
+      color: var(--brown-seal);
       text-align: center;
       margin-top: 16px;
       margin-bottom: 10px;
     }
 
-    .modal-story {
+    .story-modal-desc {
       font-family: 'Lora', serif;
       font-size: 0.94rem;
       line-height: 1.65;
-      color: var(--brown-mid);
+      color: var(--brown-text);
       text-align: center;
       padding: 0 6px;
     }
 
-    /* === HALAMAN 3: SURAT === */
-    .page-letter {
+    /* === SCREEN 3: SURAT PENUTUP === */
+    .screen-letter {
       position: relative;
       z-index: 1;
       min-height: 100vh;
-      max-width: 440px;
+      max-width: 430px;
       margin: 0 auto;
       padding: 36px 20px 64px;
       display: flex;
@@ -527,387 +522,406 @@
       justify-content: center;
     }
 
-    .letter-kicker {
-      font-size: 0.85rem;
-      color: #a87777;
+    .letter-intro-line {
+      font-size: 0.84rem;
+      color: #a87676;
       margin-bottom: 18px;
       text-align: center;
     }
 
-    /* Kartu tertutup bersegel hati di tengah */
-    .sealed-card {
-      width: min(350px, 88vw);
+    .folded-letter-card {
+      width: min(346px, 88vw);
       aspect-ratio: 1 / 1;
       background: var(--cream-card);
       border: 1.5px solid #e6d6bc;
       border-radius: 8px;
-      box-shadow: 0 16px 34px rgba(125, 84, 66, 0.12);
+      box-shadow: 0 16px 34px rgba(123, 82, 65, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       position: relative;
-      transition: transform 0.35s ease, opacity 0.35s ease;
+      transition: transform 0.3s ease;
     }
 
-    .sealed-card:hover {
+    .folded-letter-card:hover {
       transform: scale(1.02);
     }
 
-    .red-heart-badge {
-      width: 58px;
-      height: 58px;
+    .center-heart-seal {
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: #f6c9ce;
-      border: 1px solid #e7a4ab;
+      background: #f6c8ce;
+      border: 1px solid #e6a2aa;
       display: grid;
       place-items: center;
-      font-size: 1.45rem;
-      box-shadow: 0 6px 14px rgba(125, 84, 66, 0.12);
+      font-size: 1.4rem;
+      box-shadow: 0 6px 14px rgba(123, 82, 65, 0.12);
     }
 
-    /* Lembaran surat terbuka */
-    .open-letter-sheet {
-      width: min(365px, 90vw);
+    .unfolded-letter-card {
+      width: min(362px, 90vw);
       background: var(--cream-card);
       border-radius: 8px;
       padding: 12px;
-      box-shadow: 0 18px 38px rgba(125, 84, 66, 0.14);
-      animation: fadeSlideUp 0.45s ease;
+      box-shadow: 0 18px 36px rgba(123, 82, 65, 0.14);
+      animation: revealLetter 0.42s ease;
     }
 
-    @keyframes fadeSlideUp {
+    @keyframes revealLetter {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .letter-inner-border {
-      border: 1.5px solid var(--pink-border);
+    .letter-pink-frame {
+      border: 1.5px solid #e6a2aa;
       border-radius: 6px;
       padding: 24px 20px 22px;
     }
 
-    .letter-greeting {
+    .letter-main-heading {
       font-family: 'Alex Brush', cursive;
       font-size: 2.15rem;
-      color: var(--brown-dark);
+      color: var(--brown-seal);
       text-align: center;
       line-height: 1.15;
     }
 
-    .letter-divider {
+    .letter-heart-icon {
       text-align: center;
       font-size: 0.95rem;
       margin: 10px 0 18px;
     }
 
-    .letter-body {
+    .letter-typed-content {
       font-family: 'Lora', serif;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       line-height: 1.72;
-      color: var(--brown-mid);
+      color: var(--brown-text);
       white-space: pre-wrap;
       min-height: 220px;
     }
 
-    .letter-signoff {
+    .letter-ending {
       margin-top: 22px;
       text-align: right;
       opacity: 0;
       transition: opacity 0.6s ease;
     }
 
-    .letter-signoff.visible {
+    .letter-ending.show {
       opacity: 1;
     }
 
-    .letter-signoff .warmth {
+    .letter-ending .warm-line {
       font-family: 'Lora', serif;
       font-style: italic;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #c58a90;
     }
 
-    .letter-signoff .yours {
+    .letter-ending .sign-line {
       font-family: 'Alex Brush', cursive;
       font-size: 1.75rem;
       color: #9e686e;
       line-height: 1.1;
     }
 
-    .letter-signoff .tiny-heart {
+    .letter-ending .end-heart {
       font-size: 0.75rem;
       color: #d66b77;
       margin-right: 18px;
     }
 
-    .read-again-wrap {
+    .replay-area {
       margin-top: 22px;
     }
   </style>
 </head>
 <body>
-  <div class="fx-layer" id="fxLayer"></div>
+  <div class="decor-layer" id="decorLayer"></div>
 
-  <!-- HALAMAN 1: AMPLOP -->
-  <main class="page-envelope" id="pageEnvelope">
-    <div class="top-kicker">A LITTLE LETTER FOR YOU</div>
+  <!-- SCREEN 1: AMPLOP -->
+  <main class="screen-envelope" id="screenEnvelope">
+    <div class="env-top-label">A LITTLE LETTER FOR YOU</div>
 
-    <div class="env-box" id="envBox" role="button" tabindex="0" aria-label="Buka surat">
+    <div class="envelope-stage" id="envelopeStage" role="button" tabindex="0" aria-label="Buka amplop">
       <div class="env-back"></div>
-      <div class="env-liner"></div>
-      <div class="env-card">
-        <div class="env-card-text">Happy New Year 2027</div>
+      <div class="env-inside-pattern"></div>
+      <div class="env-greeting-card">
+        <span>Happy New Year 2027</span>
       </div>
-      <div class="env-sides"></div>
-      <div class="env-bottom"></div>
-      <div class="env-flap"></div>
-      <div class="heart-seal">
-        <div class="seal-half seal-left"></div>
-        <div class="seal-half seal-right"></div>
+      <div class="env-side-flaps"></div>
+      <div class="env-bottom-flap"></div>
+      <div class="env-top-flap"></div>
+      <div class="split-heart-seal">
+        <div class="heart-part left"></div>
+        <div class="heart-part right"></div>
       </div>
     </div>
 
-    <p class="env-hint">Ketuk segel hati untuk membuka surat</p>
+    <p class="env-caption">Ketuk segel hati untuk membuka surat</p>
   </main>
 
-  <!-- HALAMAN 2: OUR LITTLE MEMORIES -->
-  <section class="page-scrapbook hidden" id="pageScrapbook">
-    <header class="scrap-header">
+  <!-- SCREEN 2: OUR LITTLE MEMORIES -->
+  <section class="screen-scrapbook hidden" id="screenScrapbook">
+    <header class="scrapbook-title-wrap">
       <h1>Our Little Memories</h1>
       <p>a collection of moments from 2026</p>
     </header>
 
-    <div class="timeline-list" id="timelineList"></div>
+    <div class="scrapbook-stack" id="scrapbookStack"></div>
 
-    <div class="wrap-box">
+    <div class="wrap-banner">
       <h2>That's a wrap for 2026!</h2>
-      <button class="btn-brown" id="turnPageBtn" type="button">Turn the Page</button>
+      <button class="btn-dark-brown" id="turnPageBtn" type="button">Turn the Page</button>
     </div>
   </section>
 
-  <!-- HALAMAN 3: SURAT PENUTUP -->
-  <section class="page-letter hidden" id="pageLetter">
-    <p class="letter-kicker">One last thing before 2027...</p>
+  <!-- SCREEN 3: SURAT -->
+  <section class="screen-letter hidden" id="screenLetter">
+    <p class="letter-intro-line">One last thing before 2027...</p>
 
-    <div class="sealed-card" id="sealedCard" role="button" tabindex="0" aria-label="Buka kartu surat">
-      <div class="red-heart-badge">❤️</div>
+    <div class="folded-letter-card" id="foldedLetterCard" role="button" tabindex="0" aria-label="Buka kartu surat">
+      <div class="center-heart-seal">❤️</div>
     </div>
 
-    <article class="open-letter-sheet hidden" id="openLetterSheet">
-      <div class="letter-inner-border">
-        <h2 class="letter-greeting">Happy New Year, My<br />Favorite Person!</h2>
-        <div class="letter-divider">❤️</div>
-        <div class="letter-body" id="typewriterBody"></div>
-        <div class="letter-signoff" id="letterSignoff">
-          <div class="warmth">With warmth,</div>
-          <div class="yours">Always yours</div>
-          <div class="tiny-heart">♥</div>
+    <article class="unfolded-letter-card hidden" id="unfoldedLetterCard">
+      <div class="letter-pink-frame">
+        <h2 class="letter-main-heading">Happy New Year, My<br />Favorite Person!</h2>
+        <div class="letter-heart-icon">❤️</div>
+        <div class="letter-typed-content" id="letterTypedContent"></div>
+        <div class="letter-ending" id="letterEnding">
+          <div class="warm-line">With warmth,</div>
+          <div class="sign-line">Always yours</div>
+          <div class="end-heart">♥</div>
         </div>
       </div>
     </article>
 
-    <div class="read-again-wrap">
-      <button class="btn-brown" id="readAgainBtn" type="button">Read Again</button>
+    <div class="replay-area">
+      <button class="btn-dark-brown" id="readAgainBtn" type="button">Read Again</button>
     </div>
   </section>
 
-  <!-- MODAL CERITA FOTO -->
-  <div class="modal-overlay hidden" id="photoModal">
-    <div class="modal-box">
-      <button class="modal-x" id="closeModal" type="button" aria-label="Tutup">&times;</button>
-      <img id="modalImg" src="" alt="" />
-      <h3 class="modal-heading" id="modalHeading"></h3>
-      <p class="modal-story" id="modalStory"></p>
+  <!-- MODAL FOTO -->
+  <div class="story-modal-backdrop hidden" id="storyModal">
+    <div class="story-modal-card">
+      <button class="story-close-btn" id="closeStoryModal" type="button" aria-label="Tutup">&times;</button>
+      <img id="modalPhoto" src="" alt="" />
+      <h3 class="story-modal-title" id="modalPhotoTitle"></h3>
+      <p class="story-modal-desc" id="modalPhotoStory"></p>
     </div>
   </div>
 
   <script>
-    // === 1. DAFTAR FOTO & CERITA (Ganti URL foto & teks sesuai punyamu) ===
+    // === 1. FOTO & CERITA (Ganti img & story sesuai punyamu) ===
     const memories = [
       {
         title: "Our First Little Moment",
-        photobooth: false,
         img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
         story: "Here's to the night everything started to feel extra fun. Looking back at this still brings back the best laughs and reminds me how happy I am with you."
       },
       {
         title: "A Day to Remember",
-        photobooth: false,
         img: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
         story: "Just one of those days that felt really light, simple, and good from start to finish. I'm really glad I got to share it and keep this little memory."
       },
       {
         title: "The Randomest Day",
-        photobooth: true,
         img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
         story: "Nothing was really planned that day, and somehow it became one of my favorites. The spontaneous ones always turn into the stories I smile at the most."
       },
       {
         title: "One of My Favorites",
-        photobooth: false,
         img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
         story: "I really love how calm and easy this little moment felt. It didn't take anything big to make it special, just good company and a quiet pause together."
       },
       {
         title: "Little Things I Love",
-        photobooth: false,
         img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
         story: "Thank you for all the little moments, random jokes, and warm memories we shared in 2026. I'm so glad I get to look forward to many more ahead with you."
       }
     ];
 
-    // === 2. ISI SURAT PENUTUP ===
-    const fullLetterText = `Terima kasih sudah hadir dan menemani perjalanan sepanjang tahun 2026 ini. Setiap langkah, cerita sederhana, dan tawa yang terbagi membuat tahun ini terasa jauh lebih hangat dan berarti.
+    // === 2. ISI SURAT ===
+    const letterText = `Terima kasih sudah hadir dan menemani perjalanan sepanjang tahun 2026 ini. Setiap langkah, cerita sederhana, dan tawa yang terbagi membuat tahun ini terasa jauh lebih hangat dan berarti.
 
 Dari momen pertama yang manis sampai hari-hari paling spontan dan tak terduga, semua kenangan kecil itu selalu punya tempat istimewa. Terima kasih untuk hal-hal kecil, perhatian tulus, dan kesabaran yang selalu bikin nyaman.
 
 Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, dan mimpi yang satu per satu terwujud. Mari kita buka lembaran baru ini dengan senyum dan cerita yang lebih indah lagi.`;
 
-    const fxLayer = document.getElementById('fxLayer');
-    const pageEnvelope = document.getElementById('pageEnvelope');
-    const pageScrapbook = document.getElementById('pageScrapbook');
-    const pageLetter = document.getElementById('pageLetter');
-    const envBox = document.getElementById('envBox');
-    const timelineList = document.getElementById('timelineList');
-    const photoModal = document.getElementById('photoModal');
-    const closeModal = document.getElementById('closeModal');
+    const decorLayer = document.getElementById('decorLayer');
+    const screenEnvelope = document.getElementById('screenEnvelope');
+    const screenScrapbook = document.getElementById('screenScrapbook');
+    const screenLetter = document.getElementById('screenLetter');
+    const envelopeStage = document.getElementById('envelopeStage');
+    const scrapbookStack = document.getElementById('scrapbookStack');
+    const storyModal = document.getElementById('storyModal');
+    const closeStoryModal = document.getElementById('closeStoryModal');
     const turnPageBtn = document.getElementById('turnPageBtn');
-    const sealedCard = document.getElementById('sealedCard');
-    const openLetterSheet = document.getElementById('openLetterSheet');
-    const typewriterBody = document.getElementById('typewriterBody');
-    const letterSignoff = document.getElementById('letterSignoff');
+    const foldedLetterCard = document.getElementById('foldedLetterCard');
+    const unfoldedLetterCard = document.getElementById('unfoldedLetterCard');
+    const letterTypedContent = document.getElementById('letterTypedContent');
+    const letterEnding = document.getElementById('letterEnding');
     const readAgainBtn = document.getElementById('readAgainBtn');
 
-    let typeTimer = null;
+    let typewriterInterval = null;
+    let audioCtx = null;
 
-    // Sparkle halus latar belakang
-    const sparkleChars = ['✦', '✧', '⋆', '·'];
-    for (let i = 0; i < 16; i++) {
-      const sp = document.createElement('span');
-      sp.className = 'sparkle';
-      sp.textContent = sparkleChars[i % sparkleChars.length];
-      sp.style.left = (6 + Math.random() * 88) + 'vw';
-      sp.style.top = (8 + Math.random() * 84) + 'vh';
-      sp.style.fontSize = (10 + Math.random() * 10) + 'px';
-      sp.style.animationDelay = (Math.random() * 3) + 's';
-      fxLayer.appendChild(sp);
+    function playGentlePop(freq = 520, duration = 0.08) {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
     }
 
-    function spawnLetterConfetti() {
-      const colors = ['#7d4a3a', '#f7e5c6', '#e88d98', '#ffffff'];
-      for (let i = 0; i < 22; i++) {
+    // Sparkle halus latar belakang
+    const glyphs = ['✦', '✧', '♡', '·'];
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement('span');
+      el.className = 'sparkle-item';
+      el.textContent = glyphs[i % glyphs.length];
+      el.style.left = (6 + Math.random() * 88) + 'vw';
+      el.style.top = (8 + Math.random() * 82) + 'vh';
+      el.style.fontSize = (10 + Math.random() * 10) + 'px';
+      el.style.animationDelay = (Math.random() * 3) + 's';
+      decorLayer.appendChild(el);
+    }
+
+    function addLetterConfetti() {
+      const palette = ['#7e4a3b', '#f7e4c4', '#e88d98', '#fff8f0'];
+      for (let i = 0; i < 24; i++) {
         const dot = document.createElement('span');
-        dot.className = 'confetti-piece';
-        const sz = 5 + Math.random() * 6;
-        dot.style.width = sz + 'px';
-        dot.style.height = sz + 'px';
+        dot.className = 'confetti-dot';
+        const size = 5 + Math.random() * 6;
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
         dot.style.left = (Math.random() * 96) + 'vw';
-        dot.style.background = colors[i % colors.length];
+        dot.style.background = palette[i % palette.length];
         dot.style.animationDuration = (4.5 + Math.random() * 4.5) + 's';
         dot.style.animationDelay = (Math.random() * 2.5) + 's';
-        fxLayer.appendChild(dot);
+        decorLayer.appendChild(dot);
       }
     }
 
-    // Render daftar kartu Polaroid terhubung garis
-    memories.forEach((item, idx) => {
-      const node = document.createElement('div');
-      node.className = 'memory-node';
+    // Render Polaroid + garis penghubung
+    memories.forEach((m, index) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'memory-item-wrap';
 
-      if (idx > 0) {
-        const line = document.createElement('div');
-        line.className = 'connector-line';
-        node.appendChild(line);
+      if (index > 0) {
+        const wire = document.createElement('div');
+        wire.className = 'link-wire';
+        wrap.appendChild(wire);
       }
 
       const card = document.createElement('div');
-      card.className = 'polaroid-card' + (item.photobooth ? ' is-photobooth' : '');
+      card.className = 'polaroid-item';
       card.innerHTML = `
-        <img src="${item.img}" alt="${item.title}" loading="lazy" />
-        <div class="polaroid-title">${item.title}</div>
+        <img src="${m.img}" alt="${m.title}" loading="lazy" />
+        <div class="polaroid-label">${m.title}</div>
       `;
       card.addEventListener('click', () => {
-        document.getElementById('modalImg').src = item.img;
-        document.getElementById('modalHeading').textContent = item.title;
-        document.getElementById('modalStory').textContent = item.story;
-        photoModal.classList.remove('hidden');
+        playGentlePop(580, 0.07);
+        document.getElementById('modalPhoto').src = m.img;
+        document.getElementById('modalPhotoTitle').textContent = m.title;
+        document.getElementById('modalPhotoStory').textContent = m.story;
+        storyModal.classList.remove('hidden');
       });
 
-      node.appendChild(card);
-      timelineList.appendChild(node);
+      wrap.appendChild(card);
+      scrapbookStack.appendChild(wrap);
     });
 
-    closeModal.addEventListener('click', () => photoModal.classList.add('hidden'));
-    photoModal.addEventListener('click', (e) => {
-      if (e.target === photoModal) photoModal.classList.add('hidden');
+    closeStoryModal.addEventListener('click', () => storyModal.classList.add('hidden'));
+    storyModal.addEventListener('click', (e) => {
+      if (e.target === storyModal) storyModal.classList.add('hidden');
     });
 
-    // Klik amplop: belah hati -> buka tutup & naikkan kartu -> pindah ke Scrapbook
-    let envelopeBusy = false;
-    function handleOpenEnvelope() {
-      if (envelopeBusy) return;
-      envelopeBusy = true;
-      envBox.classList.add('splitting');
+    // Buka amplop: hati terbelah -> tutup amplop terbuka & kartu naik -> masuk Scrapbook
+    let isOpeningEnvelope = false;
+    function triggerOpenEnvelope() {
+      if (isOpeningEnvelope) return;
+      isOpeningEnvelope = true;
+      playGentlePop(480, 0.11);
+      envelopeStage.classList.add('is-splitting');
 
       setTimeout(() => {
-        envBox.classList.add('opening');
+        playGentlePop(640, 0.12);
+        envelopeStage.classList.add('is-opening');
       }, 360);
 
       setTimeout(() => {
-        pageEnvelope.classList.add('hidden');
-        document.body.classList.add('mode-scrapbook');
-        pageScrapbook.classList.remove('hidden');
+        screenEnvelope.classList.add('hidden');
+        document.body.classList.add('state-scrapbook');
+        screenScrapbook.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
       }, 1450);
     }
 
-    envBox.addEventListener('click', handleOpenEnvelope);
-    envBox.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') handleOpenEnvelope();
+    envelopeStage.addEventListener('click', triggerOpenEnvelope);
+    envelopeStage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') triggerOpenEnvelope();
     });
 
-    // Klik Turn the Page -> ke Halaman Surat
+    // Pindah ke halaman surat
     turnPageBtn.addEventListener('click', () => {
-      pageScrapbook.classList.add('hidden');
-      document.body.classList.remove('mode-scrapbook');
-      document.body.classList.add('mode-letter');
-      pageLetter.classList.remove('hidden');
-      sealedCard.classList.remove('hidden');
-      openLetterSheet.classList.add('hidden');
-      spawnLetterConfetti();
+      playGentlePop(540, 0.09);
+      screenScrapbook.classList.add('hidden');
+      document.body.classList.remove('state-scrapbook');
+      document.body.classList.add('state-letter');
+      screenLetter.classList.remove('hidden');
+      foldedLetterCard.classList.remove('hidden');
+      unfoldedLetterCard.classList.add('hidden');
+      addLetterConfetti();
       window.scrollTo({ top: 0, behavior: 'instant' });
     });
 
-    function runTypewriter() {
-      clearInterval(typeTimer);
-      typewriterBody.textContent = '';
-      letterSignoff.classList.remove('visible');
-      let i = 0;
+    function startLetterTyping() {
+      clearInterval(typewriterInterval);
+      letterTypedContent.textContent = '';
+      letterEnding.classList.remove('show');
+      let idx = 0;
 
-      typeTimer = setInterval(() => {
-        if (i < fullLetterText.length) {
-          typewriterBody.textContent += fullLetterText.charAt(i);
-          i++;
+      typewriterInterval = setInterval(() => {
+        if (idx < letterText.length) {
+          letterTypedContent.textContent += letterText.charAt(idx);
+          idx++;
         } else {
-          clearInterval(typeTimer);
-          letterSignoff.classList.add('visible');
+          clearInterval(typewriterInterval);
+          letterEnding.classList.add('show');
         }
       }, 28);
     }
 
-    sealedCard.addEventListener('click', () => {
-      sealedCard.classList.add('hidden');
-      openLetterSheet.classList.remove('hidden');
-      runTypewriter();
+    foldedLetterCard.addEventListener('click', () => {
+      playGentlePop(660, 0.1);
+      foldedLetterCard.classList.add('hidden');
+      unfoldedLetterCard.classList.remove('hidden');
+      startLetterTyping();
     });
 
     readAgainBtn.addEventListener('click', () => {
-      if (openLetterSheet.classList.contains('hidden')) {
-        sealedCard.classList.add('hidden');
-        openLetterSheet.classList.remove('hidden');
+      playGentlePop(520, 0.08);
+      if (unfoldedLetterCard.classList.contains('hidden')) {
+        foldedLetterCard.classList.add('hidden');
+        unfoldedLetterCard.classList.remove('hidden');
       }
-      runTypewriter();
+      startLetterTyping();
     });
   </script>
 </body>
