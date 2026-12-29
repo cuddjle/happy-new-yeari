@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>A Little Note For You</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Caveat:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			:root {
+				--dim-gray: #6c6c6a;
+				--dim-gray-dark: #4f4f4d;
+				--queen-pink: #e8ccd7;
+				--pink-accent: #d49bb2;
+				--azure-white: #dee5ed;
+				--floral-white: #fffbf0;
+				--shadow: 0 18px 40px rgba(108, 108, 106, 0.14);
+			}
+
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family: "Plus Jakarta Sans", sans-serif;
+				color: var(--dim-gray);
+				min-height: 100vh;
+				overflow-x: hidden;
+				background: radial-gradient(
+						circle at 15% 20%,
+						rgba(232, 204, 215, 0.72),
+						transparent 48%
+					),
+					radial-gradient(
+						circle at 85% 80%,
+						rgba(222, 229, 237, 0.85),
+						transparent 50%
+					),
+					linear-gradient(
+						135deg,
+						var(--floral-white) 0%,
+						var(--azure-white) 52%,
+						var(--queen-pink) 100%
+					);
+			}
+
+			/* Tekstur kertas halus */
+			body::before {
+				content: "";
+				position: fixed;
+				inset: 0;
+				pointer-events: none;
+				background-image: radial-gradient(
+					rgba(108, 108, 106, 0.06) 1px,
+					transparent 0
+				);
+				background-size: 24px 24px;
+				z-index: 0;
+			}
+
+			.hidden {
+				display: none !important;
+			}
+
+			/* Tombol Musik */
+			.music-btn {
+				position: fixed;
+				top: 16px;
+				right: 16px;
+				z-index: 40;
+				border: 1px solid rgba(212, 155, 178, 0.55);
+				background: rgba(255, 251, 240, 0.85);
+				backdrop-filter: blur(8px);
+				color: var(--dim-gray-dark);
+				padding: 8px 15px;
+				border-radius: 999px;
+				font-size: 0.82rem;
+				font-weight: 500;
+				letter-spacing: 0.02em;
+				cursor: pointer;
+				box-shadow: 0 6px 16px rgba(108, 108, 106, 0.08);
+				transition: transform 0.2s ease, background 0.2s ease;
+			}
+
+			.music-btn:hover {
+				transform: translateY(-2px);
+				background: var(--floral-white);
+			}
+
+			/* Partikel Kelopak / Ornamen Melayang */
+			.petals-layer {
+				position: fixed;
+				inset: 0;
+				pointer-events: none;
+				overflow: hidden;
+				z-index: 0;
+			}
+
+			.petal {
+				position: absolute;
+				bottom: -24px;
+				color: rgba(212, 155, 178, 0.48);
+				animation: floatUp linear infinite;
+			}
+
+			@keyframes floatUp {
+				0% {
+					transform: translateY(0) rotate(0deg) scale(0.8);
+					opacity: 0;
+				}
+				20% {
+					opacity: 0.85;
+				}
+				100% {
+					transform: translateY(-110vh) rotate(160deg) scale(1.1);
+					opacity: 0;
+				}
+			}
+
+			/* Container Halaman */
+			.page {
+				position: relative;
+				z-index: 1;
+				max-width: 960px;
+				margin: 0 auto;
+				padding: 56px 20px 76px;
+				min-height: 100vh;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+			}
+
+			/* === HALAMAN 1: AMPLOP VINTAGE === */
+			.envelope-title {
+				font-family: "Cormorant Garamond", serif;
+				font-weight: 600;
+				font-style: italic;
+				font-size: clamp(2rem, 4.5vw, 2.9rem);
+				color: var(--dim-gray-dark);
+				text-align: center;
+				margin-bottom: 8px;
+			}
+
+			.envelope-subtitle {
+				color: var(--dim-gray);
+				font-size: 0.92rem;
+				margin-bottom: 44px;
+				text-align: center;
+				letter-spacing: 0.02em;
+			}
+
+			.envelope-wrap {
+				position: relative;
+				width: 316px;
+				height: 208px;
+				cursor: pointer;
+				perspective: 1000px;
+			}
+
+			.envelope-back {
+				position: absolute;
+				inset: 0;
+				background: #dec0cc;
+				border-radius: 10px;
+				box-shadow: var(--shadow);
+			}
+
+			.envelope-letter {
+				position: absolute;
+				left: 16px;
+				right: 16px;
+				bottom: 14px;
+				height: 174px;
+				background: var(--floral-white);
+				border: 1px solid rgba(212, 155, 178, 0.45);
+				border-radius: 8px;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				padding: 16px;
+				text-align: center;
+				box-shadow: 0 8px 20px rgba(108, 108, 106, 0.1);
+				transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+				z-index: 2;
+			}
+
+			.envelope-letter span {
+				font-family: "Cormorant Garamond", serif;
+				font-style: italic;
+				font-size: 1.85rem;
+				color: var(--dim-gray-dark);
+			}
+
+			.envelope-letter small {
+				color: var(--pink-accent);
+				margin-top: 4px;
+				font-size: 0.8rem;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+			}
+
+			.envelope-front {
+				position: absolute;
+				inset: 0;
+				z-index: 3;
+				pointer-events: none;
+			}
+
+			.envelope-front::before,
+			.envelope-front::after {
+				content: "";
+				position: absolute;
+				bottom: 0;
+				width: 0;
+				height: 0;
+				border-style: solid;
+			}
+
+			.envelope-front::before {
+				left: 0;
+				border-width: 104px 0 104px 158px;
+				border-color: transparent transparent transparent
+					var(--queen-pink);
+				border-bottom-left-radius: 10px;
+			}
+
+			.envelope-front::after {
+				right: 0;
+				border-width: 104px 158px 104px 0;
+				border-color: transparent #e2c3cf transparent transparent;
+				border-bottom-right-radius: 10px;
+			}
+
+			.envelope-bottom {
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				width: 0;
+				height: 0;
+				border-style: solid;
+				border-width: 0 158px 116px 158px;
+				border-color: transparent transparent #d8b5c3 transparent;
+				z-index: 4;
+				border-bottom-left-radius: 10px;
+				border-bottom-right-radius: 10px;
+				pointer-events: none;
+			}
+
+			.envelope-flap {
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 0;
+				height: 0;
+				border-style: solid;
+				border-width: 112px 158px 0 158px;
+				border-color: #d2abc0 transparent transparent transparent;
+				transform-origin: top center;
+				transition: transform 0.65s ease;
+				z-index: 5;
+			}
+
+			.wax-seal {
+				position: absolute;
+				top: 86px;
+				left: 50%;
+				transform: translateX(-50%);
+				width: 48px;
+				height: 48px;
+				border-radius: 50%;
+				background: var(--floral-white);
+				border: 2px solid var(--pink-accent);
+				color: var(--pink-accent);
+				display: grid;
+				place-items: center;
+				font-size: 1.2rem;
+				z-index: 6;
+				box-shadow: 0 6px 14px rgba(108, 108, 106, 0.22);
+				transition: opacity 0.3s ease, transform 0.3s ease;
+			}
+
+			.envelope-wrap.open .envelope-flap {
+				transform: rotateX(180deg);
+				z-index: 1;
+			}
+
+			.envelope-wrap.open .wax-seal {
+				opacity: 0;
+				transform: translateX(-50%) scale(0.7);
+			}
+
+			.envelope-wrap.open .envelope-letter {
+				transform: translateY(-98px);
+			}
+
+			.tap-hint {
+				margin-top: 28px;
+				font-size: 0.86rem;
+				color: var(--dim-gray-dark);
+				letter-spacing: 0.04em;
+				animation: pulse 2s ease-in-out infinite;
+			}
+
+			@keyframes pulse {
+				0%,
+				100% {
+					opacity: 0.5;
+				}
+				50% {
+					opacity: 1;
+				}
+			}
+
+			/* === HALAMAN 2: SCRAPBOOK BINGKAI ORNAMEN === */
+			.section-header {
+				text-align: center;
+				margin-bottom: 40px;
+			}
+
+			.section-header h2 {
+				font-family: "Cormorant Garamond", serif;
+				font-style: italic;
+				font-size: clamp(2rem, 4.5vw, 2.8rem);
+				color: var(--dim-gray-dark);
+				margin-bottom: 6px;
+			}
+
+			.section-header p {
+				color: var(--dim-gray);
+				font-size: 0.92rem;
+			}
+
+			.polaroid-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+				gap: 32px;
+				width: 100%;
+				margin-bottom: 46px;
+			}
+
+			.polaroid {
+				background: var(--floral-white);
+				padding: 14px 14px 26px;
+				border-radius: 4px;
+				border: 1.5px solid var(--queen-pink);
+				box-shadow: var(--shadow);
+				cursor: pointer;
+				transition: transform 0.3s ease, box-shadow 0.3s ease;
+				position: relative;
+			}
+
+			/* Efek garis bingkai vintage di dalam kartu */
+			.photo-frame {
+				position: relative;
+				padding: 5px;
+				border: 1px solid var(--pink-accent);
+				background: #fff;
+			}
+
+			.photo-frame::after {
+				content: "✦";
+				position: absolute;
+				top: -9px;
+				right: -7px;
+				font-size: 0.85rem;
+				color: var(--pink-accent);
+				background: var(--floral-white);
+				padding: 0 3px;
+			}
+
+			.polaroid:nth-child(odd) {
+				transform: rotate(-1.8deg);
+			}
+			.polaroid:nth-child(even) {
+				transform: rotate(1.8deg);
+			}
+
+			.polaroid:hover {
+				transform: rotate(0deg) translateY(-8px) scale(1.03);
+				box-shadow: 0 24px 48px rgba(108, 108, 106, 0.22);
+				z-index: 2;
+			}
+
+			/* Efek foto hitam-putih lembut seperti referensi, berwarna saat di-hover */
+			.polaroid img {
+				width: 100%;
+				aspect-ratio: 4 / 5;
+				object-fit: cover;
+				display: block;
+				filter: grayscale(100%) contrast(0.95) brightness(1.03);
+				transition: filter 0.35s ease;
+			}
+
+			.polaroid:hover img {
+				filter: grayscale(15%) contrast(1) brightness(1);
+			}
+
+			.polaroid-caption {
+				font-family: "Cormorant Garamond", serif;
+				font-style: italic;
+				font-size: 1.45rem;
+				font-weight: 600;
+				text-align: center;
+				margin-top: 14px;
+				color: var(--dim-gray-dark);
+			}
+
+			.polaroid-date {
+				text-align: center;
+				font-size: 0.75rem;
+				color: var(--pink-accent);
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				margin-top: 2px;
+			}
+
+			/* Tombol Utama */
+			.btn {
+				border: 1px solid var(--pink-accent);
+				background: var(--queen-pink);
+				color: var(--dim-gray-dark);
+				padding: 13px 30px;
+				border-radius: 999px;
+				font-family: "Cormorant Garamond", serif;
+				font-size: 1.15rem;
+				font-weight: 600;
+				letter-spacing: 0.03em;
+				cursor: pointer;
+				box-shadow: 0 10px 24px rgba(108, 108, 106, 0.12);
+				transition: transform 0.2s ease, background 0.2s ease;
+			}
+
+			.btn:hover {
+				background: var(--floral-white);
+				transform: translateY(-2px);
+			}
+
+			.btn-outline {
+				background: transparent;
+				color: var(--dim-gray);
+				border: 1px solid rgba(108, 108, 106, 0.4);
+				box-shadow: none;
+			}
+
+			.btn-outline:hover {
+				background: rgba(255, 251, 240, 0.75);
+			}
+
+			/* === MODAL CERITA FOTO === */
+			.modal-backdrop {
+				position: fixed;
+				inset: 0;
+				background: rgba(79, 79, 77, 0.48);
+				backdrop-filter: blur(5px);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding: 20px;
+				z-index: 50;
+			}
+
+			.modal-card {
+				background: var(--floral-white);
+				max-width: 460px;
+				width: 100%;
+				border-radius: 10px;
+				border: 1.5px solid var(--queen-pink);
+				overflow: hidden;
+				box-shadow: 0 24px 60px rgba(79, 79, 77, 0.25);
+				position: relative;
+				animation: popIn 0.25s ease;
+			}
+
+			@keyframes popIn {
+				from {
+					transform: scale(0.93);
+					opacity: 0;
+				}
+				to {
+					transform: scale(1);
+					opacity: 1;
+				}
+			}
+
+			.modal-close {
+				position: absolute;
+				top: 12px;
+				right: 12px;
+				width: 34px;
+				height: 34px;
+				border: 1px solid var(--queen-pink);
+				border-radius: 50%;
+				background: rgba(255, 251, 240, 0.92);
+				color: var(--dim-gray-dark);
+				font-size: 1.2rem;
+				cursor: pointer;
+				display: grid;
+				place-items: center;
+			}
+
+			.modal-card img {
+				width: 100%;
+				max-height: 310px;
+				object-fit: cover;
+				display: block;
+			}
+
+			.modal-body {
+				padding: 24px 26px 28px;
+			}
+
+			.modal-body h3 {
+				font-family: "Cormorant Garamond", serif;
+				font-style: italic;
+				font-size: 1.65rem;
+				color: var(--dim-gray-dark);
+				margin-bottom: 2px;
+			}
+
+			.modal-date {
+				font-size: 0.78rem;
+				color: var(--pink-accent);
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				font-weight: 500;
+				margin-bottom: 12px;
+				display: block;
+			}
+
+			.modal-body p {
+				font-size: 0.94rem;
+				line-height: 1.75;
+				color: var(--dim-gray);
+			}
+
+			/* === HALAMAN 3: SURAT TYPEWRITER === */
+			.letter-paper {
+				background: var(--floral-white);
+				max-width: 660px;
+				width: 100%;
+				padding: 46px 38px;
+				border-radius: 8px;
+				box-shadow: var(--shadow);
+				border: 2px double var(--pink-accent);
+				position: relative;
+			}
+
+			.letter-paper h2 {
+				font-family: "Cormorant Garamond", serif;
+				font-style: italic;
+				font-size: 2.3rem;
+				color: var(--dim-gray-dark);
+				margin-bottom: 20px;
+				border-bottom: 1px solid var(--queen-pink);
+				padding-bottom: 10px;
+			}
+
+			.typewriter-text {
+				font-family: "Cormorant Garamond", serif;
+				font-size: 1.25rem;
+				line-height: 1.85;
+				color: var(--dim-gray-dark);
+				white-space: pre-wrap;
+				min-height: 190px;
+			}
+
+			.cursor {
+				display: inline-block;
+				width: 2px;
+				height: 1.1em;
+				background: var(--pink-accent);
+				vertical-align: text-bottom;
+				margin-left: 2px;
+				animation: blink 0.8s infinite;
+			}
+
+			@keyframes blink {
+				0%,
+				50% {
+					opacity: 1;
+				}
+				51%,
+				100% {
+					opacity: 0;
+				}
+			}
+
+			.letter-actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+				justify-content: center;
+				margin-top: 34px;
+			}
+
+			@media (max-width: 480px) {
+				.letter-paper {
+					padding: 30px 22px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="petals-layer" id="petalsLayer"></div>
+
+		<!-- Opsional: Ganti src dengan file musik kamu (misal: lagu.mp3) -->
+		<audio id="bgMusic" loop>
+			<source src="lagu.mp3" type="audio/mpeg" />
+		</audio>
+		<button class="music-btn hidden" id="musicBtn" type="button">
+			♪ Music Off
+		</button>
+
+		<!-- HALAMAN 1: AMPLOP -->
+		<main class="page" id="pageEnvelope">
+			<h1 class="envelope-title">Ada sesuatu kecil untukmu</h1>
+			<p class="envelope-subtitle">
+				Simpan sebentar, lalu buka pelan-pelan ya.
+			</p>
+
+			<div
+				class="envelope-wrap"
+				id="envelope"
+				role="button"
+				tabindex="0"
+				aria-label="Buka amplop"
+			>
+				<div class="envelope-back"></div>
+				<div class="envelope-letter">
+					<span>For You</span>
+					<small>a quiet collection of moments</small>
+				</div>
+				<div class="envelope-front"></div>
+				<div class="envelope-bottom"></div>
+				<div class="envelope-flap"></div>
+				<div class="wax-seal">❀</div>
+			</div>
+
+			<p class="tap-hint">Ketuk amplop untuk membuka</p>
+		</main>
+
+		<!-- HALAMAN 2: SCRAPBOOK -->
+		<section class="page hidden" id="pageScrapbook">
+			<div class="section-header">
+				<h2>Little Scrapbook</h2>
+				<p>Ketuk setiap foto untuk membaca cerita di baliknya.</p>
+			</div>
+
+			<div class="polaroid-grid" id="polaroidGrid"></div>
+
+			<button class="btn" id="toLetterBtn" type="button">
+				Turn the Page →
+			</button>
+		</section>
+
+		<!-- HALAMAN 3: SURAT -->
+		<section class="page hidden" id="pageLetter">
+			<article class="letter-paper">
+				<h2>Dear You,</h2>
+				<div class="typewriter-text" id="letterText"></div>
+				<div class="letter-actions">
+					<button
+						class="btn btn-outline"
+						id="backScrapbookBtn"
+						type="button"
+					>
+						← Lihat Foto
+					</button>
+					<button class="btn" id="replayBtn" type="button">
+						Read Again
+					</button>
+				</div>
+			</article>
+		</section>
+
+		<!-- MODAL FOTO -->
+		<div class="modal-backdrop hidden" id="photoModal">
+			<div class="modal-card">
+				<button
+					class="modal-close"
+					id="closeModalBtn"
+					type="button"
+					aria-label="Tutup"
+				>
+					&times;
+				</button>
+				<img id="modalImg" src="" alt="" />
+				<div class="modal-body">
+					<h3 id="modalTitle"></h3>
+					<span class="modal-date" id="modalDate"></span>
+					<p id="modalStory"></p>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			// === 1. DATA FOTO & CERITA (Ganti dengan foto & ceritamu) ===
+			const memories = [
+				{
+					title: "Hari yang Tenang",
+					date: "12 Februari 2026",
+					img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
+					story: "Salah satu momen sederhana yang paling nyaman. Tidak banyak rencana, hanya obrolan ringan dan suasana yang hangat.",
+				},
+				{
+					title: "Sore & Kopi",
+					date: "28 Maret 2026",
+					img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
+					story: "Langit sore itu bagus sekali, ditambah segelas minuman hangat yang bikin waktu terasa berjalan sedikit lebih pelan.",
+				},
+				{
+					title: "Catatan Kecil",
+					date: "10 Mei 2026",
+					img: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80",
+					story: "Terima kasih sudah selalu menjadi bagian dari hari-hari baik maupun hari yang sedang tidak mudah.",
+				},
+			];
+
+			// === 2. ISI SURAT ===
+			const letterMessage = `Halo,
+
+Aku membuat halaman kecil ini cuma untuk menyimpan beberapa momen yang terasa berarti dan bikin tersenyum kalau diingat lagi.
+
+Semoga di hari-hari berikutnya, selalu ada banyak hal baik, kesehatan, dan ketenangan yang datang menghampirimu.
+
+Terima kasih sudah sempat membuka surat ini sampai akhir.
+
+— Dari aku`;
+
+			const pageEnvelope = document.getElementById("pageEnvelope");
+			const pageScrapbook = document.getElementById("pageScrapbook");
+			const pageLetter = document.getElementById("pageLetter");
+			const envelope = document.getElementById("envelope");
+			const polaroidGrid = document.getElementById("polaroidGrid");
+			const photoModal = document.getElementById("photoModal");
+			const closeModalBtn = document.getElementById("closeModalBtn");
+			const toLetterBtn = document.getElementById("toLetterBtn");
+			const backScrapbookBtn =
+				document.getElementById("backScrapbookBtn");
+			const replayBtn = document.getElementById("replayBtn");
+			const letterText = document.getElementById("letterText");
+			const bgMusic = document.getElementById("bgMusic");
+			const musicBtn = document.getElementById("musicBtn");
+
+			let isMusicPlaying = false;
+			let typingTimer = null;
+
+			// Buat ornamen bunga/bintang melayang lembut
+			const petalsLayer = document.getElementById("petalsLayer");
+			const symbols = ["❀", "✦", "✿", "·"];
+			for (let i = 0; i < 16; i++) {
+				const p = document.createElement("span");
+				p.className = "petal";
+				p.textContent = symbols[i % symbols.length];
+				p.style.left = Math.random() * 100 + "vw";
+				p.style.fontSize = 12 + Math.random() * 14 + "px";
+				p.style.animationDuration = 9 + Math.random() * 11 + "s";
+				p.style.animationDelay = Math.random() * 8 + "s";
+				petalsLayer.appendChild(p);
+			}
+
+			// Render Polaroid
+			memories.forEach((item) => {
+				const card = document.createElement("div");
+				card.className = "polaroid";
+				card.innerHTML = `
+        <div class="photo-frame">
+          <img src="${item.img}" alt="${item.title}" loading="lazy" />
+        </div>
+        <div class="polaroid-caption">${item.title}</div>
+        <div class="polaroid-date">${item.date}</div>
+      `;
+				card.addEventListener("click", () => openModal(item));
+				polaroidGrid.appendChild(card);
+			});
+
+			function openModal(item) {
+				document.getElementById("modalImg").src = item.img;
+				document.getElementById("modalTitle").textContent = item.title;
+				document.getElementById("modalDate").textContent = item.date;
+				document.getElementById("modalStory").textContent = item.story;
+				photoModal.classList.remove("hidden");
+			}
+
+			closeModalBtn.addEventListener("click", () =>
+				photoModal.classList.add("hidden")
+			);
+			photoModal.addEventListener("click", (e) => {
+				if (e.target === photoModal) photoModal.classList.add("hidden");
+			});
+
+			// Buka amplop
+			function openEnvelope() {
+				if (envelope.classList.contains("open")) return;
+				envelope.classList.add("open");
+
+				musicBtn.classList.remove("hidden");
+				bgMusic
+					.play()
+					.then(() => {
+						isMusicPlaying = true;
+						musicBtn.textContent = "♪ Music On";
+					})
+					.catch(() => {
+						musicBtn.textContent = "♪ Music Off";
+					});
+
+				setTimeout(() => {
+					pageEnvelope.classList.add("hidden");
+					pageScrapbook.classList.remove("hidden");
+					window.scrollTo({ top: 0, behavior: "smooth" });
+				}, 1050);
+			}
+
+			envelope.addEventListener("click", openEnvelope);
+			envelope.addEventListener("keydown", (e) => {
+				if (e.key === "Enter" || e.key === " ") openEnvelope();
+			});
+
+			// Tombol musik
+			musicBtn.addEventListener("click", () => {
+				if (isMusicPlaying) {
+					bgMusic.pause();
+					isMusicPlaying = false;
+					musicBtn.textContent = "♪ Music Off";
+				} else {
+					bgMusic
+						.play()
+						.then(() => {
+							isMusicPlaying = true;
+							musicBtn.textContent = "♪ Music On";
+						})
+						.catch(() => {});
+				}
+			});
+
+			// Efek Typewriter
+			function startTypewriter() {
+				clearInterval(typingTimer);
+				letterText.innerHTML = "";
+				let i = 0;
+
+				const cursor = document.createElement("span");
+				cursor.className = "cursor";
+
+				typingTimer = setInterval(() => {
+					if (i < letterMessage.length) {
+						letterText.textContent = letterMessage.slice(0, i + 1);
+						letterText.appendChild(cursor);
+						i++;
+					} else {
+						clearInterval(typingTimer);
+					}
+				}, 32);
+			}
+
+			toLetterBtn.addEventListener("click", () => {
+				pageScrapbook.classList.add("hidden");
+				pageLetter.classList.remove("hidden");
+				window.scrollTo({ top: 0, behavior: "smooth" });
+				startTypewriter();
+			});
+
+			backScrapbookBtn.addEventListener("click", () => {
+				clearInterval(typingTimer);
+				pageLetter.classList.add("hidden");
+				pageScrapbook.classList.remove("hidden");
+				window.scrollTo({ top: 0, behavior: "smooth" });
+			});
+
+			replayBtn.addEventListener("click", startTypewriter);
+		</script>
+	</body>
+</html>
