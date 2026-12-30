@@ -14,14 +14,13 @@
       --bg-letter: #f7c7c5;
       --pink-main: #f3b4bc;
       --pink-flap: #f5bcc2;
-      --pink-edge: #e29ca5;
       --cream-card: #fcf8e3;
       --cream-polaroid: #faf6e6;
       --brown-seal: #573322;
       --brown-btn: #583424;
       --brown-text: #7b5241;
       --brown-muted: #9b7766;
-      --line-brown: #b68470;
+      --line-brown: #8b5a46;
     }
 
     * {
@@ -122,7 +121,6 @@
       box-shadow: 0 16px 34px rgba(123, 82, 65, 0.14);
     }
 
-    /* Motif polkadot di dalam amplop */
     .env-inside-pattern {
       position: absolute;
       top: 10px;
@@ -139,7 +137,6 @@
       z-index: 1;
     }
 
-    /* Kartu Happy New Year 2027 */
     .env-greeting-card {
       position: absolute;
       left: 18px;
@@ -164,7 +161,6 @@
       transform: translateY(-22px);
     }
 
-    /* Sisi kiri & kanan amplop */
     .env-side-flaps {
       position: absolute;
       inset: 0;
@@ -196,7 +192,6 @@
       border-bottom-right-radius: 5px;
     }
 
-    /* Bagian bawah amplop */
     .env-bottom-flap {
       position: absolute;
       bottom: 0;
@@ -212,7 +207,6 @@
       pointer-events: none;
     }
 
-    /* Tutup atas amplop */
     .env-top-flap {
       position: absolute;
       top: 0;
@@ -228,7 +222,6 @@
       filter: drop-shadow(0 2px 3px rgba(87, 51, 34, 0.08));
     }
 
-    /* Segel hati cokelat terbelah dua */
     .split-heart-seal {
       position: absolute;
       top: 94px;
@@ -288,13 +281,13 @@
       text-align: center;
     }
 
-    /* === SCREEN 2: OUR LITTLE MEMORIES === */
+    /* === SCREEN 2: OUR LITTLE MEMORIES (ZIG-ZAG KIRI-KANAN PERSIS VIDEO) === */
     .screen-scrapbook {
       position: relative;
       z-index: 1;
       max-width: 440px;
       margin: 0 auto;
-      padding: 44px 20px 84px;
+      padding: 44px 16px 84px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -321,64 +314,53 @@
     }
 
     .scrapbook-stack {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .memory-item-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-    }
-
-    .link-wire {
-      width: 1.5px;
-      height: 36px;
-      background: var(--line-brown);
       position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
     }
 
-    .link-wire::before,
-    .link-wire::after {
-      content: '';
+    /* Garis diagonal SVG penghubung antar kartu */
+    .zigzag-svg {
       position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #c79884;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
     }
-
-    .link-wire::before { top: -2px; }
-    .link-wire::after { bottom: -2px; }
 
     .polaroid-item {
-      width: min(296px, 84vw);
+      position: relative;
+      z-index: 1;
+      width: 72%;
+      max-width: 280px;
       background: var(--cream-polaroid);
-      padding: 13px 13px 18px;
+      padding: 12px 12px 18px;
       border-radius: 5px;
-      box-shadow: 0 12px 26px rgba(87, 51, 34, 0.12);
+      box-shadow: 0 12px 26px rgba(87, 51, 34, 0.13);
       border: 1px solid rgba(182, 132, 112, 0.25);
       cursor: pointer;
       transition: transform 0.28s ease, box-shadow 0.28s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .memory-item-wrap:nth-child(odd) .polaroid-item {
-      transform: translateX(-28px) rotate(-2.5deg);
+    /* Foto ganjil mentok KIRI, foto genap mentok KANAN */
+    .polaroid-item.left {
+      align-self: flex-start;
+      transform: rotate(-2.5deg);
     }
 
-    .memory-item-wrap:nth-child(even) .polaroid-item {
-      transform: translateX(28px) rotate(2.5deg);
+    .polaroid-item.right {
+      align-self: flex-end;
+      transform: rotate(2.5deg);
     }
 
     .polaroid-item:hover {
-      transform: translateX(0) rotate(0deg) scale(1.03);
-      box-shadow: 0 18px 34px rgba(87, 51, 34, 0.18);
+      transform: rotate(0deg) scale(1.03);
+      box-shadow: 0 18px 34px rgba(87, 51, 34, 0.2);
+      z-index: 3;
     }
 
     .polaroid-item img {
@@ -391,15 +373,31 @@
 
     .polaroid-label {
       font-family: 'Lora', serif;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--brown-text);
       text-align: center;
       margin-top: 12px;
     }
 
+    /* Pin bulat di tengah tepi atas/bawah kartu */
+    .pin-dot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f3b4bc;
+      border: 1.5px solid var(--line-brown);
+      z-index: 2;
+    }
+
+    .pin-dot.top { top: -5px; }
+    .pin-dot.bottom { bottom: -5px; }
+
     /* Kotak penutup That's a wrap for 2026! */
     .wrap-banner {
-      margin-top: 42px;
+      margin-top: 52px;
       width: 100%;
       background: #f7c6cc;
       border: 1.5px solid #e6a2aa;
@@ -671,7 +669,9 @@
       <p>a collection of moments from 2026</p>
     </header>
 
-    <div class="scrapbook-stack" id="scrapbookStack"></div>
+    <div class="scrapbook-stack" id="scrapbookStack">
+      <svg class="zigzag-svg" id="zigzagSvg"></svg>
+    </div>
 
     <div class="wrap-banner">
       <h2>That's a wrap for 2026!</h2>
@@ -758,6 +758,7 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
     const screenLetter = document.getElementById('screenLetter');
     const envelopeStage = document.getElementById('envelopeStage');
     const scrapbookStack = document.getElementById('scrapbookStack');
+    const zigzagSvg = document.getElementById('zigzagSvg');
     const storyModal = document.getElementById('storyModal');
     const closeStoryModal = document.getElementById('closeStoryModal');
     const turnPageBtn = document.getElementById('turnPageBtn');
@@ -768,26 +769,7 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
     const readAgainBtn = document.getElementById('readAgainBtn');
 
     let typewriterInterval = null;
-    let audioCtx = null;
-
-    function playGentlePop(freq = 520, duration = 0.08) {
-      try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
-        if (!audioCtx) audioCtx = new AudioContext();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (_) {}
-    }
+    const cardElements = [];
 
     // Sparkle halus latar belakang
     const glyphs = ['✦', '✧', '♡', '·'];
@@ -818,50 +800,75 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
       }
     }
 
-    // Render Polaroid + garis penghubung
+    // Render Polaroid kiri-kanan + pin bulat
     memories.forEach((m, index) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'memory-item-wrap';
-
-      if (index > 0) {
-        const wire = document.createElement('div');
-        wire.className = 'link-wire';
-        wrap.appendChild(wire);
-      }
-
       const card = document.createElement('div');
-      card.className = 'polaroid-item';
+      const isLeft = index % 2 === 0;
+      card.className = 'polaroid-item ' + (isLeft ? 'left' : 'right');
       card.innerHTML = `
+        ${index > 0 ? '<span class="pin-dot top"></span>' : ''}
         <img src="${m.img}" alt="${m.title}" loading="lazy" />
         <div class="polaroid-label">${m.title}</div>
+        ${index < memories.length - 1 ? '<span class="pin-dot bottom"></span>' : ''}
       `;
       card.addEventListener('click', () => {
-        playGentlePop(580, 0.07);
         document.getElementById('modalPhoto').src = m.img;
         document.getElementById('modalPhotoTitle').textContent = m.title;
         document.getElementById('modalPhotoStory').textContent = m.story;
         storyModal.classList.remove('hidden');
       });
 
-      wrap.appendChild(card);
-      scrapbookStack.appendChild(wrap);
+      scrapbookStack.appendChild(card);
+      cardElements.push(card);
     });
+
+    // Gambar garis diagonal menyilang antar pin bulat di tiap kartu
+    function drawZigzagLines() {
+      const stackRect = scrapbookStack.getBoundingClientRect();
+      if (stackRect.width === 0 || stackRect.height === 0) return;
+
+      zigzagSvg.setAttribute('viewBox', `0 0 ${stackRect.width} ${stackRect.height}`);
+      zigzagSvg.innerHTML = '';
+
+      for (let i = 0; i < cardElements.length - 1; i++) {
+        const pinA = cardElements[i].querySelector('.pin-dot.bottom');
+        const pinB = cardElements[i + 1].querySelector('.pin-dot.top');
+        if (!pinA || !pinB) continue;
+
+        const rA = pinA.getBoundingClientRect();
+        const rB = pinB.getBoundingClientRect();
+
+        const x1 = rA.left - stackRect.left + rA.width / 2;
+        const y1 = rA.top - stackRect.top + rA.height / 2;
+        const x2 = rB.left - stackRect.left + rB.width / 2;
+        const y2 = rB.top - stackRect.top + rB.height / 2;
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', x1);
+        line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+        line.setAttribute('stroke', '#8b5a46');
+        line.setAttribute('stroke-width', '1.6');
+        zigzagSvg.appendChild(line);
+      }
+    }
+
+    window.addEventListener('resize', drawZigzagLines);
 
     closeStoryModal.addEventListener('click', () => storyModal.classList.add('hidden'));
     storyModal.addEventListener('click', (e) => {
       if (e.target === storyModal) storyModal.classList.add('hidden');
     });
 
-    // Buka amplop: hati terbelah -> tutup amplop terbuka & kartu naik -> masuk Scrapbook
+    // Buka amplop
     let isOpeningEnvelope = false;
     function triggerOpenEnvelope() {
       if (isOpeningEnvelope) return;
       isOpeningEnvelope = true;
-      playGentlePop(480, 0.11);
       envelopeStage.classList.add('is-splitting');
 
       setTimeout(() => {
-        playGentlePop(640, 0.12);
         envelopeStage.classList.add('is-opening');
       }, 360);
 
@@ -870,6 +877,9 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
         document.body.classList.add('state-scrapbook');
         screenScrapbook.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'instant' });
+        requestAnimationFrame(() => {
+          setTimeout(drawZigzagLines, 80);
+        });
       }, 1450);
     }
 
@@ -880,7 +890,6 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
 
     // Pindah ke halaman surat
     turnPageBtn.addEventListener('click', () => {
-      playGentlePop(540, 0.09);
       screenScrapbook.classList.add('hidden');
       document.body.classList.remove('state-scrapbook');
       document.body.classList.add('state-letter');
@@ -909,14 +918,12 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
     }
 
     foldedLetterCard.addEventListener('click', () => {
-      playGentlePop(660, 0.1);
       foldedLetterCard.classList.add('hidden');
       unfoldedLetterCard.classList.remove('hidden');
       startLetterTyping();
     });
 
     readAgainBtn.addEventListener('click', () => {
-      playGentlePop(520, 0.08);
       if (unfoldedLetterCard.classList.contains('hidden')) {
         foldedLetterCard.classList.add('hidden');
         unfoldedLetterCard.classList.remove('hidden');
