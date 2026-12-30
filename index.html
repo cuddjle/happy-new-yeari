@@ -767,10 +767,31 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
     const readAgainBtn = document.getElementById('readAgainBtn');
 
     let typewriterInterval = null;
+    let audioCtx = null;
     const cardElements = [];
+
+    function playGentlePop(freq = 520, duration = 0.08) {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.045, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
 
     function playBgMusic() {
       if (!bgMusic) return;
+      bgMusic.volume = 0.35;
       bgMusic.play().catch(() => {});
     }
 
@@ -816,6 +837,7 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
       `;
       card.addEventListener('click', () => {
         playBgMusic();
+        playGentlePop(580, 0.07);
         document.getElementById('modalPhoto').src = m.img;
         document.getElementById('modalPhotoTitle').textContent = m.title;
         document.getElementById('modalPhotoStory').textContent = m.story;
@@ -859,20 +881,28 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
 
     window.addEventListener('resize', drawZigzagLines);
 
-    closeStoryModal.addEventListener('click', () => storyModal.classList.add('hidden'));
+    closeStoryModal.addEventListener('click', () => {
+      playGentlePop(440, 0.06);
+      storyModal.classList.add('hidden');
+    });
     storyModal.addEventListener('click', (e) => {
-      if (e.target === storyModal) storyModal.classList.add('hidden');
+      if (e.target === storyModal) {
+        playGentlePop(440, 0.06);
+        storyModal.classList.add('hidden');
+      }
     });
 
-    // Buka amplop + mulai lagu
+    // Buka amplop + mulai lagu + SFX
     let isOpeningEnvelope = false;
     function triggerOpenEnvelope() {
       if (isOpeningEnvelope) return;
       isOpeningEnvelope = true;
       playBgMusic();
+      playGentlePop(480, 0.11);
       envelopeStage.classList.add('is-splitting');
 
       setTimeout(() => {
+        playGentlePop(640, 0.12);
         envelopeStage.classList.add('is-opening');
       }, 360);
 
@@ -895,6 +925,7 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
     // Pindah ke halaman surat
     turnPageBtn.addEventListener('click', () => {
       playBgMusic();
+      playGentlePop(540, 0.09);
       screenScrapbook.classList.add('hidden');
       document.body.classList.remove('state-scrapbook');
       document.body.classList.add('state-letter');
@@ -924,6 +955,7 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
 
     foldedLetterCard.addEventListener('click', () => {
       playBgMusic();
+      playGentlePop(660, 0.1);
       foldedLetterCard.classList.add('hidden');
       unfoldedLetterCard.classList.remove('hidden');
       startLetterTyping();
@@ -931,6 +963,7 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
 
     readAgainBtn.addEventListener('click', () => {
       playBgMusic();
+      playGentlePop(520, 0.08);
       if (unfoldedLetterCard.classList.contains('hidden')) {
         foldedLetterCard.classList.add('hidden');
         unfoldedLetterCard.classList.remove('hidden');
