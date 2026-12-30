@@ -281,7 +281,7 @@
       text-align: center;
     }
 
-    /* === SCREEN 2: OUR LITTLE MEMORIES (ZIG-ZAG KIRI-KANAN PERSIS VIDEO) === */
+    /* === SCREEN 2: OUR LITTLE MEMORIES === */
     .screen-scrapbook {
       position: relative;
       z-index: 1;
@@ -321,7 +321,6 @@
       gap: 48px;
     }
 
-    /* Garis diagonal SVG penghubung antar kartu */
     .zigzag-svg {
       position: absolute;
       inset: 0;
@@ -346,7 +345,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Foto ganjil mentok KIRI, foto genap mentok KANAN */
     .polaroid-item.left {
       align-self: flex-start;
       transform: rotate(-2.5deg);
@@ -379,7 +377,6 @@
       margin-top: 12px;
     }
 
-    /* Pin bulat di tengah tepi atas/bawah kartu */
     .pin-dot {
       position: absolute;
       left: 50%;
@@ -395,7 +392,6 @@
     .pin-dot.top { top: -5px; }
     .pin-dot.bottom { bottom: -5px; }
 
-    /* Kotak penutup That's a wrap for 2026! */
     .wrap-banner {
       margin-top: 52px;
       width: 100%;
@@ -716,31 +712,31 @@
   </div>
 
   <script>
-    // === 1. FOTO & CERITA (Ganti img & story sesuai punyamu) ===
+    // === 1. FOTO & CERITA (Sesuai file di GitHub; ganti foto4.JPG jika ekstensinya berbeda) ===
     const memories = [
       {
         title: "Our First Little Moment",
-        img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
+        img: "foto1.JPG",
         story: "Here's to the night everything started to feel extra fun. Looking back at this still brings back the best laughs and reminds me how happy I am with you."
       },
       {
         title: "A Day to Remember",
-        img: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
+        img: "foto2.JPG",
         story: "Just one of those days that felt really light, simple, and good from start to finish. I'm really glad I got to share it and keep this little memory."
       },
       {
         title: "The Randomest Day",
-        img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=800&q=80",
+        img: "foto3.PNG",
         story: "Nothing was really planned that day, and somehow it became one of my favorites. The spontaneous ones always turn into the stories I smile at the most."
       },
       {
         title: "One of My Favorites",
-        img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+        img: "foto4.JPG",
         story: "I really love how calm and easy this little moment felt. It didn't take anything big to make it special, just good company and a quiet pause together."
       },
       {
         title: "Little Things I Love",
-        img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+        img: "foto5.PNG",
         story: "Thank you for all the little moments, random jokes, and warm memories we shared in 2026. I'm so glad I get to look forward to many more ahead with you."
       }
     ];
@@ -822,7 +818,6 @@ Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, d
       cardElements.push(card);
     });
 
-    // Gambar garis diagonal menyilang antar pin bulat di tiap kartu
     function drawZigzagLines() {
       const stackRect = scrapbookStack.getBoundingClientRect();
       if (stackRect.width === 0 || stackRect.height === 0) return;
