@@ -9,18 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-env: linear-gradient(180deg, #fcf5f1 0%, #f8e5e0 55%, #f4d6d2 100%);
-      --bg-scrap: #faf4e2;
-      --bg-letter: #f7c7c5;
+      --bg-env: linear-gradient(180deg, #f4f8fc 0%, #e8f2fc 55%, #dcebf9 100%);
+      --bg-scrap: #eef5fc;
+      --bg-letter: #e6f0fa;
       --pink-main: #f3b4bc;
       --pink-flap: #f5bcc2;
       --cream-card: #fcf8e3;
       --cream-polaroid: #faf6e6;
-      --brown-seal: #573322;
-      --brown-btn: #583424;
-      --brown-text: #7b5241;
-      --brown-muted: #9b7766;
-      --line-brown: #8b5a46;
+      --blue-seal: #1d436b;
+      --blue-btn: #234f7d;
+      --blue-text: #2c5580;
+      --blue-muted: #567da6;
+      --line-blue: #4a78a8;
     }
 
     * {
@@ -32,7 +32,7 @@
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg-env);
-      color: var(--brown-text);
+      color: var(--blue-text);
       min-height: 100vh;
       overflow-x: hidden;
       transition: background 0.65s ease;
@@ -61,7 +61,7 @@
 
     .sparkle-item {
       position: absolute;
-      color: rgba(218, 152, 145, 0.45);
+      color: rgba(74, 120, 168, 0.42);
       animation: pulseSparkle 3s ease-in-out infinite;
     }
 
@@ -99,7 +99,7 @@
       font-size: 0.76rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--brown-muted);
+      color: var(--blue-muted);
       margin-bottom: 26px;
       text-align: center;
     }
@@ -118,7 +118,7 @@
       inset: 0;
       background: #e9a6b0;
       border-radius: 5px;
-      box-shadow: 0 16px 34px rgba(123, 82, 65, 0.14);
+      box-shadow: 0 16px 34px rgba(29, 67, 107, 0.14);
     }
 
     .env-inside-pattern {
@@ -129,8 +129,8 @@
       height: 112px;
       background-color: #fdf8e4;
       background-image:
-        radial-gradient(#f5c4ca 2.2px, transparent 2.3px),
-        radial-gradient(#f7deb4 2.2px, transparent 2.3px);
+        radial-gradient(#bfd8f2 2.2px, transparent 2.3px),
+        radial-gradient(#f5c4ca 2.2px, transparent 2.3px);
       background-size: 16px 16px;
       background-position: 0 0, 8px 8px;
       border-radius: 4px;
@@ -144,13 +144,13 @@
       bottom: 12px;
       height: 184px;
       background: var(--cream-card);
-      border: 1px solid #ead8b8;
+      border: 1px solid #c7dcf2;
       border-radius: 5px;
       display: flex;
       align-items: flex-start;
       justify-content: center;
       padding-top: 22px;
-      box-shadow: 0 6px 16px rgba(87, 51, 34, 0.08);
+      box-shadow: 0 6px 16px rgba(29, 67, 107, 0.08);
       z-index: 2;
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -158,7 +158,7 @@
     .env-greeting-card span {
       font-family: 'Alex Brush', cursive;
       font-size: 1.95rem;
-      color: var(--brown-seal);
+      color: var(--blue-seal);
       text-align: center;
       width: 100%;
       padding: 0 10px;
@@ -222,7 +222,7 @@
       transform-origin: top center;
       transition: transform 0.65s ease;
       z-index: 5;
-      filter: drop-shadow(0 2px 3px rgba(87, 51, 34, 0.08));
+      filter: drop-shadow(0 2px 3px rgba(29, 67, 107, 0.08));
     }
 
     .split-heart-seal {
@@ -236,7 +236,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 4px 8px rgba(87, 51, 34, 0.22));
+      filter: drop-shadow(0 4px 8px rgba(29, 67, 107, 0.24));
     }
 
     .heart-half-svg {
@@ -276,7 +276,7 @@
     .env-caption {
       margin-top: 26px;
       font-size: 0.84rem;
-      color: var(--brown-muted);
+      color: var(--blue-muted);
       text-align: center;
     }
 
@@ -301,14 +301,14 @@
       font-family: 'Alex Brush', cursive;
       font-size: 3.15rem;
       font-weight: 400;
-      color: #8b593c;
+      color: var(--blue-seal);
       line-height: 1.05;
     }
 
     .scrapbook-title-wrap p {
       font-size: 0.82rem;
       letter-spacing: 0.08em;
-      color: var(--brown-muted);
+      color: var(--blue-muted);
       margin-top: 4px;
     }
 
@@ -337,8 +337,8 @@
       background: var(--cream-polaroid);
       padding: 12px 12px 18px;
       border-radius: 5px;
-      box-shadow: 0 12px 26px rgba(87, 51, 34, 0.13);
-      border: 1px solid rgba(182, 132, 112, 0.25);
+      box-shadow: 0 12px 26px rgba(29, 67, 107, 0.12);
+      border: 1px solid rgba(74, 120, 168, 0.25);
       cursor: pointer;
       transition: transform 0.28s ease, box-shadow 0.28s ease;
       -webkit-tap-highlight-color: transparent;
@@ -356,7 +356,7 @@
 
     .polaroid-item:hover {
       transform: rotate(0deg) scale(1.03);
-      box-shadow: 0 18px 34px rgba(87, 51, 34, 0.2);
+      box-shadow: 0 18px 34px rgba(29, 67, 107, 0.18);
       z-index: 3;
     }
 
@@ -371,7 +371,7 @@
     .polaroid-label {
       font-family: 'Lora', serif;
       font-size: 0.96rem;
-      color: var(--brown-text);
+      color: var(--blue-text);
       text-align: center;
       margin-top: 12px;
     }
@@ -383,8 +383,8 @@
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: #f3b4bc;
-      border: 1.5px solid var(--line-brown);
+      background: #cfe3f8;
+      border: 1.5px solid var(--line-blue);
       z-index: 2;
     }
 
@@ -394,26 +394,26 @@
     .wrap-banner {
       margin-top: 52px;
       width: 100%;
-      background: #f7c6cc;
-      border: 1.5px solid #e6a2aa;
+      background: #dcebf9;
+      border: 1.5px solid #9cc2e6;
       border-radius: 16px;
       padding: 26px 20px;
       text-align: center;
-      box-shadow: 0 10px 22px rgba(123, 82, 65, 0.08);
+      box-shadow: 0 10px 22px rgba(29, 67, 107, 0.08);
     }
 
     .wrap-banner h2 {
       font-family: 'Alex Brush', cursive;
       font-size: 2.35rem;
       font-weight: 400;
-      color: var(--brown-seal);
+      color: var(--blue-seal);
       margin-bottom: 14px;
     }
 
-    .btn-dark-brown {
+    .btn-dark-blue {
       border: none;
-      background: var(--brown-btn);
-      color: #fff9f2;
+      background: var(--blue-btn);
+      color: #f4f8fc;
       padding: 10px 26px;
       border-radius: 10px;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -423,7 +423,7 @@
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    .btn-dark-brown:hover {
+    .btn-dark-blue:hover {
       transform: translateY(-1px);
       opacity: 0.92;
     }
@@ -432,7 +432,7 @@
     .story-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(65, 42, 32, 0.52);
+      background: rgba(24, 48, 76, 0.52);
       backdrop-filter: blur(3px);
       display: flex;
       align-items: center;
@@ -465,8 +465,8 @@
       height: 32px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 250, 240, 0.92);
-      color: var(--brown-seal);
+      background: rgba(244, 248, 252, 0.94);
+      color: var(--blue-seal);
       font-size: 1.2rem;
       cursor: pointer;
       display: grid;
@@ -486,7 +486,7 @@
     .story-modal-title {
       font-family: 'Lora', serif;
       font-size: 1.22rem;
-      color: var(--brown-seal);
+      color: var(--blue-seal);
       text-align: center;
       margin-top: 16px;
       margin-bottom: 10px;
@@ -496,7 +496,7 @@
       font-family: 'Lora', serif;
       font-size: 0.94rem;
       line-height: 1.65;
-      color: var(--brown-text);
+      color: var(--blue-text);
       text-align: center;
       padding: 0 6px;
     }
@@ -517,7 +517,7 @@
 
     .letter-intro-line {
       font-size: 0.84rem;
-      color: #a87676;
+      color: var(--blue-muted);
       margin-bottom: 18px;
       text-align: center;
     }
@@ -526,9 +526,9 @@
       width: min(346px, 88vw);
       aspect-ratio: 1 / 1;
       background: var(--cream-card);
-      border: 1.5px solid #e6d6bc;
+      border: 1.5px solid #b9d3ee;
       border-radius: 8px;
-      box-shadow: 0 16px 34px rgba(123, 82, 65, 0.12);
+      box-shadow: 0 16px 34px rgba(29, 67, 107, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -545,12 +545,12 @@
       width: 56px;
       height: 56px;
       border-radius: 50%;
-      background: #f6c8ce;
-      border: 1px solid #e6a2aa;
+      background: #dcebf9;
+      border: 1px solid #9cc2e6;
       display: grid;
       place-items: center;
       font-size: 1.4rem;
-      box-shadow: 0 6px 14px rgba(123, 82, 65, 0.12);
+      box-shadow: 0 6px 14px rgba(29, 67, 107, 0.12);
     }
 
     .unfolded-letter-card {
@@ -558,7 +558,7 @@
       background: var(--cream-card);
       border-radius: 8px;
       padding: 12px;
-      box-shadow: 0 18px 36px rgba(123, 82, 65, 0.14);
+      box-shadow: 0 18px 36px rgba(29, 67, 107, 0.14);
       animation: revealLetter 0.42s ease;
     }
 
@@ -567,8 +567,8 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .letter-pink-frame {
-      border: 1.5px solid #e6a2aa;
+    .letter-blue-frame {
+      border: 1.5px solid #9cc2e6;
       border-radius: 6px;
       padding: 24px 20px 22px;
     }
@@ -576,7 +576,7 @@
     .letter-main-heading {
       font-family: 'Alex Brush', cursive;
       font-size: 2.15rem;
-      color: var(--brown-seal);
+      color: var(--blue-seal);
       text-align: center;
       line-height: 1.15;
     }
@@ -591,7 +591,7 @@
       font-family: 'Lora', serif;
       font-size: 0.93rem;
       line-height: 1.72;
-      color: var(--brown-text);
+      color: var(--blue-text);
       white-space: pre-wrap;
       min-height: 220px;
     }
@@ -611,13 +611,13 @@
       font-family: 'Lora', serif;
       font-style: italic;
       font-size: 0.88rem;
-      color: #c58a90;
+      color: var(--blue-muted);
     }
 
     .letter-ending .sign-line {
       font-family: 'Alex Brush', cursive;
       font-size: 1.75rem;
-      color: #9e686e;
+      color: var(--blue-seal);
       line-height: 1.1;
     }
 
@@ -649,17 +649,17 @@
       <div class="env-bottom-flap"></div>
       <div class="env-top-flap"></div>
 
-      <!-- Segel hati terbelah kiri-kanan -->
+      <!-- Segel hati terbelah kiri-kanan warna biru -->
       <div class="split-heart-seal">
         <svg class="heart-half-svg left" viewBox="0 0 32 56">
           <defs>
             <pattern id="sealDotsL" width="6" height="6" patternUnits="userSpaceOnUse">
-              <circle cx="3" cy="3" r="1.1" fill="rgba(255, 244, 232, 0.28)" />
+              <circle cx="3" cy="3" r="1.1" fill="rgba(244, 248, 252, 0.28)" />
             </pattern>
           </defs>
           <path
             d="M32 16 C32 6, 22 2, 15 6 C8 10, 4 18, 6 28 C8 38, 20 47, 32 54 Z"
-            fill="#573322"
+            fill="#1d436b"
           />
           <path
             d="M32 16 C32 6, 22 2, 15 6 C8 10, 4 18, 6 28 C8 38, 20 47, 32 54 Z"
@@ -670,12 +670,12 @@
         <svg class="heart-half-svg right" viewBox="0 0 32 56">
           <defs>
             <pattern id="sealDotsR" width="6" height="6" patternUnits="userSpaceOnUse">
-              <circle cx="3" cy="3" r="1.1" fill="rgba(255, 244, 232, 0.28)" />
+              <circle cx="3" cy="3" r="1.1" fill="rgba(244, 248, 252, 0.28)" />
             </pattern>
           </defs>
           <path
             d="M0 16 C0 6, 10 2, 17 6 C24 10, 28 18, 26 28 C24 38, 12 47, 0 54 Z"
-            fill="#573322"
+            fill="#1d436b"
           />
           <path
             d="M0 16 C0 6, 10 2, 17 6 C24 10, 28 18, 26 28 C24 38, 12 47, 0 54 Z"
@@ -701,7 +701,7 @@
 
     <div class="wrap-banner">
       <h2>That's a wrap for 2026!</h2>
-      <button class="btn-dark-brown" id="turnPageBtn" type="button">Turn the Page</button>
+      <button class="btn-dark-blue" id="turnPageBtn" type="button">Turn the Page</button>
     </div>
   </section>
 
@@ -714,7 +714,7 @@
     </div>
 
     <article class="unfolded-letter-card hidden" id="unfoldedLetterCard">
-      <div class="letter-pink-frame">
+      <div class="letter-blue-frame">
         <h2 class="letter-main-heading">Happy New Year, My<br />Favorite Person!</h2>
         <div class="letter-heart-icon">🩷</div>
         <div class="letter-typed-content" id="letterTypedContent"></div>
@@ -727,7 +727,7 @@
     </article>
 
     <div class="replay-area">
-      <button class="btn-dark-brown" id="readAgainBtn" type="button">Read Again</button>
+      <button class="btn-dark-blue" id="readAgainBtn" type="button">Read Again</button>
     </div>
   </section>
 
@@ -790,7 +790,7 @@ semoga kakaa rezekinya selalu dilancarkan, semua urusannya dipermudah, and may e
 
 semoga kaka selalu diberi kekuatan despite everything you’ve been through. more than anything, i hope you are happy kakaa.
 
-and for us, i hope this year gives us even more reasons to be grateful for each other. i hope we get to create so many more memories, have more silly conversations, share more random thoughts, and experience all the little things that eventually become our favorite memories (walaupun waktu dd sama kaka tinggal sedikit lagi) . i hope we get more chances to spend time together, and make ordinary days feel special just because we’re sharing them. i hope we continue to grow together, without ever forgetting to appreciate the little moments along the way.
+and for us, i hope this year gives us even more reasons to be grateful for each other. i hope we get to create so many more memories, have more silly conversations, share more random thoughts, and experience all the little things that eventually become our favorite memories. walaupun dd tau waktu kita mungkin ngga sebanyak yang kita harapkan, i still hope we get to make the most of every moment we have together. i hope we get more chances to spend time together and make ordinary days feel special just because we’re sharing them.
 
 i know that no year will ever be perfect, and i’m not expecting every single day to be filled with happiness. there might be misunderstandings, difficult conversations, unexpected situations, and days when things don’t go the way we want them to. but i hope that whatever comes our way, we always find the willingness to understand each other, to listen, to communicate, and to work things out with love and patience. i hope we never stop learning about each other, because i want to keep discovering new things about you, even the smallest details. i want to know about your happiest days, your worries, your dreams, the things that excite you, and even the things you sometimes find difficult to talk about. i want to be someone you can share all those parts of yourself with, without feeling like you have to pretend that everything is always okay.
 
@@ -800,7 +800,7 @@ sometimes i wish i could show you exactly how grateful i am, because words reall
 
 so, here’s to 2027, my love. i hope this year brings you closer to everything you’ve been wishing for. may you always be protected wherever you go, and surrounded by people who genuinely want to see you happy.
 
-thank you for being one of the best parts of my life. thank you for choosing me, for staying, and for making this journey more beautiful just by being in it. i hope i get to say these wishes to you again in the years to come (walaupun mungkin ngga mungkin). i’m looking forward to another year of loving you, supporting you, learning with you, and growing alongside you.
+thank you for being one of the best parts of my life. thank you for choosing me, for staying, and for making this journey more beautiful just by being in it. i hope i get to say these wishes to you again in the years to come. i’m looking forward to another year of loving you, supporting you, learning with you, and growing alongside you.
 
 happy new year once again, kakaa sayang. i love you so much, and i hope 2027 is as wonderful to you as you deserve it to be. please be happy, take good care of yourself, and never forget that there’s someone who is always going to be incredibly proud of you yaitu adalah dd. i’m so lucky that i get to call you mine. here’s to another beautiful chapter of us. i love you sooo much kakaa, always. ♡`;
 
@@ -864,7 +864,7 @@ happy new year once again, kakaa sayang. i love you so much, and i hope 2027 is 
     }
 
     function addLetterConfetti() {
-      const palette = ['#7e4a3b', '#f7e4c4', '#e88d98', '#fff8f0'];
+      const palette = ['#1d436b', '#cfe3f8', '#f3b4bc', '#f4f8fc'];
       for (let i = 0; i < 24; i++) {
         const dot = document.createElement('span');
         dot.className = 'confetti-dot';
@@ -928,7 +928,7 @@ happy new year once again, kakaa sayang. i love you so much, and i hope 2027 is 
         line.setAttribute('y1', y1);
         line.setAttribute('x2', x2);
         line.setAttribute('y2', y2);
-        line.setAttribute('stroke', '#8b5a46');
+        line.setAttribute('stroke', '#4a78a8');
         line.setAttribute('stroke-width', '1.6');
         zigzagSvg.appendChild(line);
       }
