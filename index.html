@@ -142,13 +142,14 @@
       left: 18px;
       right: 18px;
       bottom: 12px;
-      height: 180px;
+      height: 184px;
       background: var(--cream-card);
       border: 1px solid #ead8b8;
       border-radius: 5px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
+      padding-top: 22px;
       box-shadow: 0 6px 16px rgba(87, 51, 34, 0.08);
       z-index: 2;
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
@@ -156,9 +157,11 @@
 
     .env-greeting-card span {
       font-family: 'Alex Brush', cursive;
-      font-size: 2.15rem;
+      font-size: 1.95rem;
       color: var(--brown-seal);
-      transform: translateY(-22px);
+      text-align: center;
+      width: 100%;
+      padding: 0 10px;
     }
 
     .env-side-flaps {
@@ -227,41 +230,37 @@
       top: 94px;
       left: 50%;
       transform: translateX(-50%);
-      width: 58px;
-      height: 52px;
+      width: 62px;
+      height: 56px;
       z-index: 6;
       display: flex;
       align-items: center;
       justify-content: center;
+      filter: drop-shadow(0 4px 8px rgba(87, 51, 34, 0.22));
     }
 
-    .heart-part {
-      width: 28px;
-      height: 46px;
-      background-color: var(--brown-seal);
-      background-image: radial-gradient(rgba(255, 244, 232, 0.24) 1px, transparent 1px);
-      background-size: 5px 5px;
-      box-shadow: 0 4px 10px rgba(87, 51, 34, 0.24);
+    .heart-half-svg {
+      width: 31px;
+      height: 56px;
+      overflow: visible;
       transition: transform 0.52s ease, opacity 0.42s ease;
     }
 
-    .heart-part.left {
-      border-radius: 26px 0 0 26px;
-      transform: rotate(-28deg) translateX(2px);
+    .heart-half-svg.left {
+      transform-origin: right center;
     }
 
-    .heart-part.right {
-      border-radius: 0 26px 26px 0;
-      transform: rotate(28deg) translateX(-2px);
+    .heart-half-svg.right {
+      transform-origin: left center;
     }
 
-    .envelope-stage.is-splitting .heart-part.left {
-      transform: rotate(-28deg) translateX(-24px);
+    .envelope-stage.is-splitting .heart-half-svg.left {
+      transform: translateX(-18px) rotate(-14deg);
       opacity: 0;
     }
 
-    .envelope-stage.is-splitting .heart-part.right {
-      transform: rotate(28deg) translateX(24px);
+    .envelope-stage.is-splitting .heart-half-svg.right {
+      transform: translateX(18px) rotate(14deg);
       opacity: 0;
     }
 
@@ -271,7 +270,7 @@
     }
 
     .envelope-stage.is-opening .env-greeting-card {
-      transform: translateY(-92px);
+      transform: translateY(-118px);
     }
 
     .env-caption {
@@ -584,7 +583,7 @@
 
     .letter-heart-icon {
       text-align: center;
-      font-size: 0.95rem;
+      font-size: 1.1rem;
       margin: 10px 0 18px;
     }
 
@@ -623,8 +622,7 @@
     }
 
     .letter-ending .end-heart {
-      font-size: 0.75rem;
-      color: #d66b77;
+      font-size: 0.85rem;
       margin-right: 18px;
     }
 
@@ -645,14 +643,45 @@
       <div class="env-back"></div>
       <div class="env-inside-pattern"></div>
       <div class="env-greeting-card">
-        <span>Happy New Year 2027</span>
+        <span>Happy New Year 2027, Sayang</span>
       </div>
       <div class="env-side-flaps"></div>
       <div class="env-bottom-flap"></div>
       <div class="env-top-flap"></div>
+
+      <!-- Segel hati terbelah kiri-kanan -->
       <div class="split-heart-seal">
-        <div class="heart-part left"></div>
-        <div class="heart-part right"></div>
+        <svg class="heart-half-svg left" viewBox="0 0 32 56">
+          <defs>
+            <pattern id="sealDotsL" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.1" fill="rgba(255, 244, 232, 0.28)" />
+            </pattern>
+          </defs>
+          <path
+            d="M32 16 C32 6, 22 2, 15 6 C8 10, 4 18, 6 28 C8 38, 20 47, 32 54 Z"
+            fill="#573322"
+          />
+          <path
+            d="M32 16 C32 6, 22 2, 15 6 C8 10, 4 18, 6 28 C8 38, 20 47, 32 54 Z"
+            fill="url(#sealDotsL)"
+          />
+        </svg>
+
+        <svg class="heart-half-svg right" viewBox="0 0 32 56">
+          <defs>
+            <pattern id="sealDotsR" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.1" fill="rgba(255, 244, 232, 0.28)" />
+            </pattern>
+          </defs>
+          <path
+            d="M0 16 C0 6, 10 2, 17 6 C24 10, 28 18, 26 28 C24 38, 12 47, 0 54 Z"
+            fill="#573322"
+          />
+          <path
+            d="M0 16 C0 6, 10 2, 17 6 C24 10, 28 18, 26 28 C24 38, 12 47, 0 54 Z"
+            fill="url(#sealDotsR)"
+          />
+        </svg>
       </div>
     </div>
 
@@ -681,18 +710,18 @@
     <p class="letter-intro-line">One last thing before 2027...</p>
 
     <div class="folded-letter-card" id="foldedLetterCard" role="button" tabindex="0" aria-label="Buka kartu surat">
-      <div class="center-heart-seal">❤️</div>
+      <div class="center-heart-seal">🩷</div>
     </div>
 
     <article class="unfolded-letter-card hidden" id="unfoldedLetterCard">
       <div class="letter-pink-frame">
         <h2 class="letter-main-heading">Happy New Year, My<br />Favorite Person!</h2>
-        <div class="letter-heart-icon">❤️</div>
+        <div class="letter-heart-icon">🩷</div>
         <div class="letter-typed-content" id="letterTypedContent"></div>
         <div class="letter-ending" id="letterEnding">
           <div class="warm-line">With warmth,</div>
           <div class="sign-line">Always yours</div>
-          <div class="end-heart">♥</div>
+          <div class="end-heart">🩷</div>
         </div>
       </div>
     </article>
@@ -747,13 +776,13 @@
 
 we’re stepping into another year. honestly, i don’t even know where to begin because there are so many things i want to tell you, so many things i want to thank you for, and so many wishes i have for you this year. but first, i just want you to know how incredibly grateful i am to have you in my life. if there’s one thing i’m especially thankful for, it’s the fact that somehow, in the middle of this huge world with so many people in it, i got the chance to meet you, get to know you, dan bisa jadi milik kakaa. sometimes i still find it amazing how two people who once knew nothing about each other bisa jadi bagian dari hidup seseorang. and i genuinely so happy that life brought me to you kakaa
 
-thank you for being here, sayang. thank you for staying with me through all the little things, for making time for me, for listening to my stories even when they’re just random things that happened throughout my day, and for letting me be a part of yours too. thank you for every conversation, every laugh, every reassurance, every little effort, and every moment you’ve shared with me. mungkin ada banyak hal kecil yang menurut kaka biasa aja, tapi i hope you know  that those little things are mean so much for me. it’s simply knowing that i have someone like you to talk to, someone whose presence makes me feel safe. i appreciate all of it, more than i could ever properly put into words.
+thank you for being here, sayang. thank you for staying with me through all the little things, for making time for me, for listening to my stories even when they’re just random things that happened throughout my day, and for letting me be a part of yours too. thank you for every conversation, every laugh, every reassurance, every little effort, and every moment you’ve shared with me. mungkin ada banyak hal kecil yang menurut kaka biasa aja, tapi i hope you know that those little things are mean so much for me. it’s simply knowing that i have someone like you to talk to, someone whose presence makes me feel safe. i appreciate all of it, more than i could ever properly put into words.
 
 thank you for always being willing to stay by my side and for making me feel that i don’t have to go through everything alone kakaa. thank you for your patience, especially on days when i might be a little difficult to understand, when my feelings get all over the place, or when i don’t always know how to express what’s on my mind. i know i’m not always the easiest person to deal with, and i know there are still so many things i need to learn and improve about myself. but please know that i’m still trying to be better person for you kakaa. i want to keep learning how to love you better, understand you better, and become someone who can make you feel just as appreciated and loved as you make me feel. i hope you never have to question how much you mean to me, because you really do mean a whole lot.
 
 i hope 2027 will be kind to you. semoga tahun ini dipenuhi dengan kebahagiaan yang ngga harus selalu dateng dari hal-hal besar. semoga kakaa juga bisa menemukan kebahagiaan dari hal-hal yang sederhana. dd berharap tahun ini bisa jadi tahun yang jauh lebih indah dari tahun sebelumnya. semoga kakaa selalu diberikan kesehatan, umur yang panjang, dan rezeki yang selalu melimpah. semoga setiap langkah yang kaka ambil selalu diberikan kemudahan, dan setiap doa kakaa satu per satu dikabulkan. i hope life gives you so many reasons to smile this year.
 
-karena tahun ini kaka udah mulai ngerjain skripsi nantii, dd berharap semoga semua urusan kaka dilancarkan. semoga setiap prosesnya dimudahkan, setiap langkahnya dilancarkan, dan setiap kesulitan yang ada selalu punya jalan keluarnya. semoga kaka selalu berada didekat orang-orang yang tulus dan baik sama kakaa, semoga nantii revisinya nggak terlalu banyak, semoga semua yang kakaa kerjain mendapatkan hasil yang terbaik, semoga nanti ngga ada hal-hal yang menyulitkan urusan kakaa, dan kalau nanti ada masalah yang kerasa berat, dd berharap kaka selalu diberikan kesabaran dan kekuatan buat ngelewatin semua masalah itu. i can’t wait to see you achieve all the things you’ve been working so hard for sayang <33
+karena tahun ini kaka udah mulai ngerjain skripsi nantii, dd berharap semoga semua urusan kaka dilancarkan. semoga setiap prosesnya dimudahkan, setiap langkahnya dilancarkan, dan setiap kesulitan yang ada selalu punya jalan keluarnya. semoga kaka selalu berada didekat orang-orang yang tulus dan baik sama kakaa, semoga nantii revisinya ngga terlalu banyak, semoga semua yang kakaa kerjain mendapatkan hasil yang terbaik, semoga nanti ngga ada hal-hal yang menyulitkan urusan kakaa, dan kalau nanti ada masalah yang kerasa berat, dd berharap kaka selalu diberikan kesabaran dan kekuatan buat ngelewatin semua masalah itu. i can’t wait to see you achieve all the things you’ve been working so hard for sayang <33
 
 please don’t forget to take care of yourself throughout all of it, yaa kaka? dd tau pasti there might be days when you’ll feel exhausted, frustrated, or maybe even doubt yourself, tapi dd berharap semoga semua hal tersebut ngga bakalan bikin kaka nyerah. you don’t have to push your self too hard every single day kakaa. it’s okay to take a break, i hope you give yourself the same kindness and understanding yang biasanya selalu kaka kasih ke dd. jangan terlalu keras sama diri sendiri, yaa kakaa? whenever things get a little overwhelming, i hope you remember that you have every reason to be proud of how far you’ve come.
 
